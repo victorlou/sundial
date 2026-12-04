@@ -1,6 +1,6 @@
 # Decisions — index
 
-**Status:** ADR-001 to 014 accepted: 001 to 010 on 2026-09-25, 011 on 2026-09-29, 012 on 2026-09-30, 013 on 2026-10-07, 014 on 2026-10-19. To change a decision, write a new ADR that supersedes it. Accepted ADRs only get editorial fixes.
+**Status:** ADR-001 to 015 accepted: 001 to 010 on 2026-09-25, 011 on 2026-09-29, 012 on 2026-09-30, 013 on 2026-10-07, 014 on 2026-10-19, and 015's V-3 and V-4 on 2026-10-31 (its V-1 and V-2 are still proposed). To change a decision, write a new ADR that supersedes it. Accepted ADRs only get editorial fixes.
 
 | ADR | Decision | Options | Accepted | Hinges on |
 |---|---|---|---|---|
@@ -18,6 +18,7 @@
 | [012](ADR-012-environments-and-release.md) | Environments and release | A. Local + Prod<br>**B. Local + Dev + Prod**<br>C. + staging | **B**, separate app variants, Xcode Cloud from P2, TestFlight for the family | Real devices for testing, without risking family data |
 | [013](ADR-013-board-review-amendments.md) | Board review amendments | **A. One ADR for all amendments**<br>B. One ADR per amended ADR<br>C. Edit the accepted ADRs | **A**: amends 001, 002, 003, 004, 007, 008, 010, 011, and 012, one row per change (AM-01 onward) | Accepted ADRs are never rewritten |
 | [014](ADR-014-p0-spike-outcomes.md) | P0 spike outcomes | S1 open check: **X. The connector skips queued household and membership entries**<br>Y. Local-only tables until sign-in.<br>S2 open check: **A. The streams look up the chain**<br>B. Profile and household as JWT claims | **S1 and S2 passed, so 001 and 1b (i) stand**, with **X** and **A**, and three S2 fixes: other members' profiles in their own client table, a 0-row `PATCH` rejected, and scope copied from the task by the server | Writes made before sign-in upload at the first `connect()`. The streams follow membership changes within a second, with no custom claims. |
+| [015](ADR-015-visual-language.md) | Visual language | V-1 palette: A. Slate-blue accent, warm hues for warnings<br>B. Marigold accent<br>C. Per-task colours<br>**D. Brand palette, red for severe only**<br>V-2 warnings: **A. Late tag + growing mark**<br>B. Fill bar<br>C. Catch-up section | **D** for V-1 and **A** for V-2 to V-4 (V-1 and V-2 proposed, V-3 and V-4 accepted): the brand's palette with colour only at severe (V-1), with task icons as SF Symbol names (V-3) and Today's order within a slot in the domain (V-4, DM-26) | FR-05's three levels must read at a glance and without colour (WCAG 1.4.1, NFR-07) |
 
 ## How they fit together
 

@@ -105,7 +105,7 @@ Whoever holds a code can redeem it, so each account also has a limit on join att
 |---|---|
 | `id` | |
 | **Scope** | **In the domain it's one value:** `Scope = personal(profileId) \| household(householdId)`. **In storage it's two columns, `ownerProfileId?` and `householdId?`, with a CHECK that exactly one is set** (DM-15). There's no separate `scope` column, because the scope is whichever column is set. Personal tasks have no household, so they follow their owner. Moving one to the household is *Change task scope* (§3.1). |
-| `title`, `notes?`, `icon?` | |
+| `title`, `notes?`, `icon?` | `icon` is an SF Symbol name (ADR-015) |
 | `points` | P5. Default 0 |
 | `createdByProfileId`, `createdAt`, `archivedAt?` | *Archiving* is what the user does: it hides the task and keeps its history. *Deleting* only happens through ADR-011. |
 
@@ -464,7 +464,7 @@ Under ADR-001/007, every device writes locally first. PowerSync uploads the queu
 
 ## 9. Decisions
 
-All accepted. DM-01 was accepted through HH-03 (ADR-010). DM-19 to DM-22 come from the board review of 2026-10-01. DM-23 to DM-25 were settled while building the P1 engine (2026-10-31).
+All accepted. DM-01 was accepted through HH-03 (ADR-010). DM-19 to DM-22 come from the board review of 2026-10-01. DM-23 to DM-25 were settled while building the P1 engine, and DM-26 with the P1 design (ADR-015), all on 2026-10-31.
 
 | # | Decision |
 |---|---|
