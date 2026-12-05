@@ -1,0 +1,91 @@
+{
+  "palettes": [
+    {
+      "id": "dusk",
+      "name": "Dusk Blue",
+      "mood": "Settled",
+      "change": "Revised 2026-12-04 after an independent review: one periwinkle, and the moon uses Haze.",
+      "why": "Slate blue with an apricot sun on cool mist. Dark mode is a natural night sky.",
+      "light": {
+        "background": [
+          "Morning mist",
+          "#F2F4F7"
+        ],
+        "surface": [
+          "Paper",
+          "#FFFFFF"
+        ],
+        "text": [
+          "Navy ink",
+          "#1B2333"
+        ],
+        "textSecondary": [
+          "Steel",
+          "#556070"
+        ],
+        "accent": [
+          "Dusk blue",
+          "#3D5A8C"
+        ],
+        "onAccent": [
+          "White",
+          "#FFFFFF"
+        ],
+        "accentText": [
+          "Dusk blue",
+          "#3D5A8C"
+        ],
+        "line": [
+          "Cloud",
+          "#DCE1E8"
+        ],
+        "sun": [
+          "Apricot",
+          "#E39B5B"
+        ]
+      },
+      "dark": {
+        "background": [
+          "Night sky",
+          "#0F1420"
+        ],
+        "surface": [
+          "Deep sky",
+          "#18202F"
+        ],
+        "text": [
+          "Starlight",
+          "#E9EDF4"
+        ],
+        "textSecondary": [
+          "Haze",
+          "#A2ACBD"
+        ],
+        "accent": [
+          "Periwinkle",
+          "#93AEDB"
+        ],
+        "onAccent": [
+          "Night sky",
+          "#0F1420"
+        ],
+        "accentText": [
+          "Periwinkle",
+          "#93AEDB"
+        ],
+        "line": [
+          "Midnight",
+          "#27304A"
+        ],
+        "sun": [
+          "Apricot light",
+          "#F0B27A"
+        ],
+        "moon": [
+          "Haze",
+          "#A2ACBD"
+        ]
+      }
+    }
+  ]
+}

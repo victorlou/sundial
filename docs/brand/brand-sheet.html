@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sundial Brand Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #F2F4F7; --card: #FFFFFF; --ink: #1B2333; --ink-2: #556070; --rule: #DCE1E8; --accent: #3D5A8C;
+    --sys: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    --serif: 'Newsreader', Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --page: #0F1420; --card: #18202F; --ink: #E9EDF4; --ink-2: #A2ACBD; --rule: #27304A; --accent: #93AEDB; }
+  }
+  :root[data-theme="dark"] { --page: #0F1420; --card: #18202F; --ink: #E9EDF4; --ink-2: #A2ACBD; --rule: #27304A; --accent: #93AEDB; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.55 var(--sys); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 40px 16px 80px; }
+  .eyebrow { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); }
+  h1 { font: 400 52px/1.05 var(--serif); font-variation-settings: 'opsz' 72; margin: 6px 0 10px; }
+  .lede { color: var(--ink-2); max-width: 720px; margin: 0; font-size: 17px; }
+  .status { display: inline-block; margin-top: 14px; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--rule); background: var(--card); }
+  section { background: var(--card); border: 1px solid var(--rule); border-radius: 20px; padding: 28px; margin-top: 24px; }
+  section > h2 { font: 400 30px/1.15 var(--serif); font-variation-settings: 'opsz' 48; margin: 0 0 6px; }
+  section > p.sub { color: var(--ink-2); margin: 0 0 18px; max-width: 760px; }
+  h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); margin: 24px 0 10px; font-weight: 600; }
+  .icon { border-radius: 22.37%; overflow: hidden; flex: none; box-shadow: 0 0 0 0.5px rgba(0,0,0,.12); }
+  .icon svg { display: block; width: 100%; height: 100%; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+  .hero-tile { border-radius: 18px; padding: 28px; border: 1px solid; }
+  .lockup { display: flex; align-items: center; gap: 16px; }
+  .lockup .icon { width: 72px; height: 72px; }
+  .wordmark { font: 400 clamp(36px, 5vw, 60px)/1 var(--serif); font-variation-settings: 'opsz' 72; letter-spacing: -0.015em; }
+  .lockup .icon { width: clamp(48px, 6vw, 72px) !important; height: clamp(48px, 6vw, 72px) !important; }
+  .mode { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .65; margin-bottom: 16px; }
+
+  .words { display: flex; flex-wrap: wrap; gap: 10px; }
+  .word { font: 400 26px/1 var(--serif); font-variation-settings: 'opsz' 36; padding: 12px 18px; border: 1px solid var(--rule); border-radius: 14px; }
+  .word small { display: block; font: 13px/1.4 var(--sys); color: var(--ink-2); margin-top: 6px; max-width: 200px; }
+
+  .variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .variant { border: 1px solid var(--rule); border-radius: 16px; padding: 16px; }
+  .variant .row { display: flex; gap: 12px; align-items: flex-end; }
+  .variant .nm { font-weight: 600; margin-top: 12px; }
+  .variant .rl { font-size: 13px; color: var(--ink-2); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-top: 8px; }
+  .tag.locked { background: #DDF3E4; color: #0E5A2A; }
+  .tag.open { background: #FFF0CC; color: #6B4A00; }
+  .tag.out { background: rgba(127,127,127,.15); color: var(--ink-2); }
+
+  .homes { display: flex; gap: 20px; flex-wrap: wrap; }
+  .home { width: 320px; max-width: 100%; border-radius: 32px; padding: 28px 18px 22px; display: grid; grid-template-columns: repeat(4, 60px); justify-content: space-between; row-gap: 18px; }
+  .home.light { background: linear-gradient(160deg, #CFE3F4 0%, #F4DCCB 60%, #EFC9C0 100%); }
+  .home.dark { background: linear-gradient(160deg, #1B2238 0%, #2A1D33 60%, #120F18 100%); }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .app .icon { width: 60px; height: 60px; }
+  .app span { font-size: 11px; line-height: 1; white-space: nowrap; }
+  .home.light .app span { color: #1C1C1E; } .home.dark .app span { color: #F2F2F7; }
+  .ph { width: 60px; height: 60px; border-radius: 22.37%; display: grid; place-items: center; }
+  .ph i { display: block; width: 26px; height: 26px; border-radius: 8px; }
+
+  .anatomy { display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
+  .anatomy .art { width: 300px; max-width: 100%; position: relative; }
+  .anatomy .art svg { width: 100%; height: auto; display: block; }
+  .specs { flex: 1; min-width: 260px; }
+  .specs dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; }
+  .specs dt { font-weight: 600; }
+  .specs dd { margin: 0; color: var(--ink-2); }
+
+  .glyph-tile { border-radius: 14px; padding: 18px; border: 1px solid; }
+  .grow { display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+  .grow svg { display: block; }
+  .grow .sz { font-size: 10px; opacity: .6; text-align: center; margin-top: 4px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 600; color: var(--ink-2); padding: 6px; border-bottom: 1px solid var(--rule); font-size: 12px; }
+  td { padding: 8px 6px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+  td.sw { width: 36px; } td.sw i { display: block; width: 28px; height: 28px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(127,127,127,.35); }
+  td code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .nm2 { font-weight: 600; } .rl2 { color: var(--ink-2); font-size: 12px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+  .b-ok { background: #DDF3E4; color: #0E5A2A; } .b-soft { background: #FFF0CC; color: #6B4A00; }
+  .b-fail { background: #FBE0DE; color: #8A1C14; } .b-dec { background: rgba(127,127,127,.15); color: var(--ink-2); }
+  .scroll-x { overflow-x: auto; }
+
+  .face { border: 1px solid var(--rule); border-radius: 16px; padding: 20px; }
+  .face .big { font-size: clamp(38px, 5vw, 56px); line-height: 1.05; margin: 8px 0; overflow-wrap: anywhere; }
+  .face .scale div { margin: 4px 0; }
+  .face .note { font-size: 13px; color: var(--ink-2); margin-top: 12px; }
+
+  ul.rules, ol.open { margin: 0; padding-left: 20px; }
+  ul.rules li, ol.open li { margin: 6px 0; }
+  .files code { font: 12px ui-monospace, Menlo, monospace; }
+  @media (max-width: 560px) { section { padding: 18px; } h1 { font-size: 40px; } .home { width: 100%; } }
+</style>
+</head>
+<body>
+<template id="icon-app-icon-dark"><svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#0F1420"/>
+  <path d="M512 512 L728.5 637 A250 250 0 0 1 637 728.5 Z" fill="#93AEDB" stroke="#93AEDB" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M364.7 221.2 A326 326 0 1 1 221.2 364.7 A102 102 0 0 0 264.1 395.4 A274 274 0 1 0 395.4 264.1 A102 102 0 0 0 364.7 221.2 Z" fill="#E9EDF4"/>
+  <circle cx="512" cy="512" r="42" fill="#E9EDF4"/>
+  <circle cx="299.9" cy="299.9" r="70" fill="#A2ACBD"/>
+</svg></template>
+<template id="icon-app-icon-light"><svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#5282CC"/>
+  <path d="M512 512 L728.5 637 A250 250 0 0 1 637 728.5 Z" fill="#1B2333" stroke="#1B2333" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M364.7 221.2 A326 326 0 1 1 221.2 364.7 A102 102 0 0 0 264.1 395.4 A274 274 0 1 0 395.4 264.1 A102 102 0 0 0 364.7 221.2 Z" fill="#FFFFFF"/>
+  <circle cx="512" cy="512" r="42" fill="#FFFFFF"/>
+  <circle cx="299.9" cy="299.9" r="70" fill="#FFC48A"/>
+</svg></template>
+<template id="icon-mark-dark"><svg xmlns="http://www.w3.org/2000/svg" width="664" height="664" viewBox="180 180 664 664">
+  <!-- The mark without its tile, for dark backgrounds. The bead gap is cut out, so it shows whatever is behind. -->
+  <path d="M512 512 L728.5 637 A250 250 0 0 1 637 728.5 Z" fill="#93AEDB" stroke="#93AEDB" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M364.7 221.2 A326 326 0 1 1 221.2 364.7 A102 102 0 0 0 264.1 395.4 A274 274 0 1 0 395.4 264.1 A102 102 0 0 0 364.7 221.2 Z" fill="#E9EDF4"/>
+  <circle cx="512" cy="512" r="42" fill="#E9EDF4"/>
+  <circle cx="299.9" cy="299.9" r="70" fill="#A2ACBD"/>
+</svg></template>
+<template id="icon-mark-light"><svg xmlns="http://www.w3.org/2000/svg" width="664" height="664" viewBox="180 180 664 664">
+  <!-- The mark without its tile, for light backgrounds. The bead gap is cut out, so it shows whatever is behind. -->
+  <path d="M512 512 L728.5 637 A250 250 0 0 1 637 728.5 Z" fill="#3D5A8C" stroke="#3D5A8C" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M364.7 221.2 A326 326 0 1 1 221.2 364.7 A102 102 0 0 0 264.1 395.4 A274 274 0 1 0 395.4 264.1 A102 102 0 0 0 364.7 221.2 Z" fill="#1B2333"/>
+  <circle cx="512" cy="512" r="42" fill="#1B2333"/>
+  <circle cx="299.9" cy="299.9" r="70" fill="#E39B5B"/>
+</svg></template>
+<template id="glyph-moon"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <path d="M25.1 10.1 A23 23 0 1 1 10.1 25.1" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <path d="M14.9 8.7 A7 7 0 1 0 22.5 17.3 A5.8 5.8 0 0 1 14.9 8.7 Z" fill="currentColor"/>
+  <path d="M32 32 L45.9 40 A16 16 0 0 1 40 45.9 Z" fill="currentColor" opacity=".7"/>
+  <circle cx="32" cy="32" r="3.2" fill="currentColor"/>
+</svg></template>
+<template id="glyph-sun"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <path d="M25.1 10.1 A23 23 0 1 1 10.1 25.1" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <circle cx="15.7" cy="15.7" r="6" fill="currentColor"/>
+  <path d="M32 32 L45.9 40 A16 16 0 0 1 40 45.9 Z" fill="currentColor"/>
+  <circle cx="32" cy="32" r="3.2" fill="currentColor"/>
+</svg></template>
+<script>const DATA = {
+  "palettes": [
+    {
+      "id": "dusk",
+      "name": "Dusk Blue",
+      "mood": "Settled",
+      "change": "Revised 2026-12-04 after an independent review: one periwinkle, and the moon uses Haze.",
+      "why": "Slate blue with an apricot sun on cool mist. Dark mode is a natural night sky.",
+      "light": {
+        "background": [
+          "Morning mist",
+          "#F2F4F7"
+        ],
+        "surface": [
+          "Paper",
+          "#FFFFFF"
+        ],
+        "text": [
+          "Navy ink",
+          "#1B2333"
+        ],
+        "textSecondary": [
+          "Steel",
+          "#556070"
+        ],
+        "accent": [
+          "Dusk blue",
+          "#3D5A8C"
+        ],
+        "onAccent": [
+          "White",
+          "#FFFFFF"
+        ],
+        "accentText": [
+          "Dusk blue",
+          "#3D5A8C"
+        ],
+        "line": [
+          "Cloud",
+          "#DCE1E8"
+        ],
+        "sun": [
+          "Apricot",
+          "#E39B5B"
+        ]
+      },
+      "dark": {
+        "background": [
+          "Night sky",
+          "#0F1420"
+        ],
+        "surface": [
+          "Deep sky",
+          "#18202F"
+        ],
+        "text": [
+          "Starlight",
+          "#E9EDF4"
+        ],
+        "textSecondary": [
+          "Haze",
+          "#A2ACBD"
+        ],
+        "accent": [
+          "Periwinkle",
+          "#93AEDB"
+        ],
+        "onAccent": [
+          "Night sky",
+          "#0F1420"
+        ],
+        "accentText": [
+          "Periwinkle",
+          "#93AEDB"
+        ],
+        "line": [
+          "Midnight",
+          "#27304A"
+        ],
+        "sun": [
+          "Apricot light",
+          "#F0B27A"
+        ],
+        "moon": [
+          "Haze",
+          "#A2ACBD"
+        ]
+      }
+    }
+  ]
+}
+;</script>
+<div class="wrap">
+  <div class="eyebrow">Brand sheet</div>
+  <h1>Sundial</h1>
+  <p class="lede">A sundial seen from above, in Dusk Blue. A calm mark for a calm app: the day as a ring, the sun as a bead on its edge, and its shadow falling away from it. No numbers, just as the app has no clock times.</p>
+  <div class="status">Settled 2026-11-04, revised 2026-12-04 after an independent review · direction B "Quiet Hours", palette "Dusk Blue", icons and lockup locked</div>
+
+  <section>
+    <h2>Lockup</h2>
+    <p class="sub">The mark on its own beside the wordmark ("Sundial" in Newsreader Regular, title case, tracking −0.015 em). Inside the app and in brand material, the mark stands without its tile. The tile is only the app icon.</p>
+    <div class="grid2" id="hero"></div>
+  </section>
+
+  <section>
+    <h2>Personality</h2>
+    <p class="sub">How Sundial should feel, for adults and kids in the same household.</p>
+    <div class="words">
+      <div class="word">Calm<small>Never nags or rushes. Missed tasks are no drama.</small></div>
+      <div class="word">Unhurried<small>Parts of the day, not clock times.</small></div>
+      <div class="word">Quiet<small>Lots of space, few colours, one warm note: the sun.</small></div>
+      <div class="word">Trustworthy<small>Clear, legible, grown-up, but kind enough for kids.</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>App icon and mark</h2>
+    <p class="sub">One mark, recoloured; the shape never changes. The app icon puts it on a tile: a clear day sky with the sun, a night sky with the moon. In the app, the mark goes straight onto the background without the tile, because a Night sky tile on the Night sky background disappears.</p>
+    <div class="variants" id="variants"></div>
+    <h3>On a home screen</h3>
+    <div class="homes" id="homes"></div>
+  </section>
+
+  <section>
+    <h2>The mark</h2>
+    <p class="sub">Flat shapes on a 1024 grid. No gradients or fine detail: checked at 60, 29 and 20 pt and in greyscale. Not yet tested in iOS's tinted and clear modes. Shown here as the light mark on a 1024 grid.</p>
+    <div class="anatomy">
+      <div class="art" id="anatomy"></div>
+      <div class="specs"><dl>
+        <dt>Ground</dt><dd>Full-bleed square; iOS applies the corner mask.</dd>
+        <dt>Ring</dt><dd>The day. Circle r 300 at the centre, 52 stroke.</dd>
+        <dt>Centre</dt><dd>The gnomon seen from above. Disc r 42.</dd>
+        <dt>Bead</dt><dd>The sun (or moon). Disc r 70 on the ring at 10:30. The ring is cut away around it, leaving a 32-wide gap that is truly empty: it shows whatever is behind the mark.</dd>
+        <dt>Shadow</dt><dd>A 30° slice from the centre to r 250, pointing away from the bead (toward 4:30), as a real shadow would. It stays fixed; it doesn't move with the time of day.</dd>
+        <dt>Colours</dt><dd>Each icon has its own four colours: ground, ring and centre, shadow, bead. See Icon colours below.</dd>
+      </dl></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Glyphs</h2>
+    <p class="sub">One-colour versions for small in-app use. The ring stops short of the sun or moon, so they stay apart at small sizes. The crescent is for in-app moon moments only, never the app icon.</p>
+    <div class="grid2" id="glyphs"></div>
+  </section>
+
+  <section>
+    <h2>Colour</h2>
+    <p class="sub">Contrast ratios are computed live from these values (WCAG 2.x). Text needs 4.5:1 and UI shapes need 3:1.</p>
+    <div class="grid2" id="palette"></div>
+    <h3>Icon colours</h3>
+    <p class="sub" style="margin:0 0 12px">Contrast is measured against each icon's ground. Clear sky and Soft apricot are used only in the icon.</p>
+    <div class="grid2" id="iconcolours"></div>
+  </section>
+
+  <section>
+    <h2>Type</h2>
+    <p class="sub">A serif for character, the system font for everything you read. Newsreader is the only font to bundle; it follows Dynamic Type when the app scales it with <code>UIFontMetrics</code>.</p>
+    <div class="grid2">
+      <div class="face">
+        <div class="eyebrow">Display · wordmark, large titles</div>
+        <div class="big" style="font-family:var(--serif);font-variation-settings:'opsz' 72">Newsreader</div>
+        <div class="scale" style="font-family:var(--serif)">
+          <div style="font-size:34px;font-variation-settings:'opsz' 48">Morning</div>
+          <div style="font-size:28px;font-variation-settings:'opsz' 36">Afternoon</div>
+          <div style="font-size:22px;font-variation-settings:'opsz' 24;font-style:italic">Evening</div>
+        </div>
+        <div class="note">Google Fonts, SIL Open Font License. Wordmark: Regular 400 in both modes, optical size 72, tracking −0.015 em. Titles at 22 pt and up: Regular to Medium. Use the optical size that matches the point size (6–72). Not for body text or labels.</div>
+      </div>
+      <div class="face">
+        <div class="eyebrow">Text · everything else</div>
+        <div class="big" style="font-family:var(--sys)">SF Pro</div>
+        <div class="scale" style="font-family:var(--sys)">
+          <div style="font-size:17px">Body 17 · Water the plants. Feed the cat. Pack Carol's bag.</div>
+          <div style="font-size:15px;color:var(--ink-2)">Subhead 15 · Alice, Bob and Dave</div>
+          <div style="font-size:13px;color:var(--ink-2)">Footnote 13 · Every 3 days</div>
+        </div>
+        <div class="note">The system font on iOS: nothing to bundle, best Dynamic Type behaviour. On the web, fall back to the system font (<code>-apple-system, system-ui</code>).</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rules of thumb</h2>
+    <ul class="rules">
+      <li>Dusk blue is the only accent, and it marks things as done (periwinkle in dark mode). The apricot sun is the one warm note: the bead and small moments of delight that carry no meaning. Never text, never a status.</li>
+      <li>Text on dusk blue is white (6.9:1). Periwinkle in dark mode carries Night sky text (8.2:1).</li>
+      <li>Never change the mark's shape. To make a variant, change only its colours.</li>
+      <li>Never put the app icon's tile on the app's own background. Use the mark on its own.</li>
+      <li>The bead's gap is cut out of the ring, never painted, so the mark works on any background and the sun never merges into the ring.</li>
+      <li>Apricot on Morning mist is only 2.1:1. On a light background, the bead works as part of the mark, not as a lone indicator.</li>
+      <li>Clear sky and Soft apricot belong to the app icon. Don't use them in the app UI.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Open questions</h2>
+    <ol class="open">
+      <li>Test the mark in iOS's tinted and clear icon modes, then build the final icon from layers (ground, ring, shadow, bead) in Apple's icon tooling. Pick the Dev variant's orange and bead there.</li>
+      <li>Outline the wordmark to a vector file, with its tracking, so the app doesn't need to render Newsreader just for the logo.</li>
+      <li>Show the icon to a few people, including a child, and ask what app it is. The review read the mark as a clock or timer.</li>
+      <li>Check "Sundial" in App Store search and for trademarks where the app will be released.</li>
+      <li>Where kids meet the brand, and whether that needs anything of its own. Deferred to P4.</li>
+      <li>A tagline. Needed by the first App Store submission at the latest (the subtitle, up to 30 characters). Until then the lockup is the mark and the wordmark, with no placeholder text.</li>
+    </ol>
+  </section>
+
+  <section class="files">
+    <h2>Sources</h2>
+    <p class="sub">Flat SVGs with no ids or gradients, under <code>icons/</code>. Why each choice was made, and what was ruled out: <code>docs/02-decisions/ADR-016-brand-identity.md</code>.</p>
+    <ul class="rules">
+      <li><code>app-icon-light.svg</code>, <code>app-icon-dark.svg</code>: the app icon, 1024 × 1024, full-bleed (iOS applies the mask)</li>
+      <li><code>mark-light.svg</code>, <code>mark-dark.svg</code>: the mark without a tile, cropped to the mark</li>
+      <li><code>glyphs/sun.svg</code>, <code>glyphs/moon.svg</code>: 64 × 64, one colour (currentColor)</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const D = DATA.palettes[0];
+const hex = mode => Object.fromEntries(Object.entries(D[mode]).map(([k, v]) => [k, v[1]]));
+const L = hex('light'), K = hex('dark');
+const svgOf = id => document.getElementById(id).innerHTML;
+const icon = (name, size) => `<div class="icon" style="width:${size}px;height:${size}px">${svgOf('icon-' + name)}</div>`;
+const markEl = (name, size) => `<div style="width:${size}px;height:${size}px;flex:none">${svgOf('icon-' + name).replace('<svg ', '<svg style="width:100%;height:100%;display:block" ')}</div>`;
+function lum(h) { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+// Lockup
+document.getElementById('hero').innerHTML = [['Light', L, 'mark-light'], ['Dark', K, 'mark-dark']].map(([m, c, ic]) => `
+  <div class="hero-tile" style="background:${c.background};color:${c.text};border-color:${c.line}">
+    <div class="mode">${m}</div>
+    <div class="lockup">${markEl(ic, 72)}<div class="wordmark">Sundial</div></div>
+  </div>`).join('');
+
+// Icon variants
+const V = [
+  ['app-icon-light', 'App icon · light', 'Day: Clear sky ground, white ring, navy shadow, soft apricot sun. Home screen, Settings, App Store.', null],
+  ['app-icon-dark', 'App icon · iOS dark', 'Night: Night sky ground, starlight ring, periwinkle shadow, Haze moon.', null],
+  ['mark-light', 'Mark · light', 'For light backgrounds: navy ring, dusk blue shadow, apricot sun. The bead gap is cut out.', L.background],
+  ['mark-dark', 'Mark · dark', 'For dark backgrounds: starlight ring, periwinkle shadow, Haze moon. The bead gap is cut out.', K.background],
+];
+document.getElementById('variants').innerHTML = V.map(([f, n, d, bg]) => `
+  <div class="variant"><div class="row" ${bg ? `style="background:${bg};border-radius:12px;padding:10px"` : ''}>${bg ? markEl(f, 100) + markEl(f, 48) : icon(f, 120) + icon(f, 60)}</div>
+  <div class="nm">${n}</div><div class="rl">${d}</div>
+  <span class="tag locked">Locked</span>
+  <div class="rl" style="margin-top:6px"><code>icons/${f}.svg</code></div></div>`).join('');
+
+// Home screens
+const NB_L = [['#34C759', '#fff'], ['#0A84FF', '#fff'], ['#FFFFFF', '#8E8E93'], ['#FF9F0A', '#fff'], ['#1C1C1E', '#fff'], null, ['#8E8E93', '#fff'], ['#FF375F', '#fff'], ['#FFFFFF', '#0A84FF'], ['#5E5CE6', '#fff'], ['#30B0C7', '#fff'], ['#FFD60A', '#1C1C1E']];
+const NB_D = NB_L.map(c => c && ['#1C1C1E', ['#FFFFFF', '#1C1C1E'].includes(c[0]) ? c[1] : c[0]]);
+const LABELS = ['Phone', 'Mail', 'Clock', 'Notes', 'Camera', 'Sundial', 'Settings', 'Music', 'Files', 'Podcasts', 'Weather', 'Wallet'];
+const home = (mode, ic) => `<div class="home ${mode}">` + (mode === 'light' ? NB_L : NB_D).map((c, i) => c
+  ? `<div class="app"><div class="ph" style="background:${c[0]}"><i style="background:${c[1]}"></i></div><span>${LABELS[i]}</span></div>`
+  : `<div class="app">${icon(ic, 60)}<span>${LABELS[i]}</span></div>`).join('') + '</div>';
+document.getElementById('homes').innerHTML = home('light', 'app-icon-light') + home('dark', 'app-icon-dark');
+
+// Anatomy: the light mark on a 1024 grid, with callouts
+document.getElementById('anatomy').innerHTML = svgOf('icon-mark-light')
+  .replace('width="664" height="664" viewBox="180 180 664 664">', 'viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="229" fill="#F2F4F7"/>')
+  .replace('</svg>', `
+  <g font-family="-apple-system, system-ui, sans-serif" font-size="34" font-weight="600" fill="#3D5A8C">
+    <line x1="300" y1="300" x2="150" y2="150" stroke="#3D5A8C" stroke-width="4"/><text x="70" y="130">bead</text>
+    <line x1="812" y1="512" x2="930" y2="420" stroke="#3D5A8C" stroke-width="4"/><text x="860" y="400">ring</text>
+    <line x1="690" y1="690" x2="830" y2="860" stroke="#3D5A8C" stroke-width="4"/><text x="760" y="900">shadow</text>
+    <line x1="512" y1="512" x2="400" y2="840" stroke="#3D5A8C" stroke-width="4"/><text x="300" y="885">centre</text>
+  </g></svg>`);
+
+// Glyphs
+const glyph = (name, size, color) => svgOf('glyph-' + name).replace('<svg ', `<svg style="width:${size}px;height:${size}px;color:${color}" `);
+document.getElementById('glyphs').innerHTML = [['Light', L], ['Dark', K]].map(([m, c]) => `
+  <div class="glyph-tile" style="background:${c.background};color:${c.text};border-color:${c.line}">
+    <div class="mode">${m}</div>
+    ${['sun', 'moon'].map(g => `<div class="grow" style="margin-bottom:14px">${[64, 32, 24, 17].map(s =>
+      `<div>${glyph(g, s, g === 'sun' ? c.text : c.accentText)}<div class="sz">${g} ${s}</div></div>`).join('')}</div>`).join('')}
+  </div>`).join('');
+
+// Icon colours
+const ICONC = {
+  'Light icon': [['Ground', 'Clear sky', '#5282CC'], ['Ring and centre', 'White', '#FFFFFF'], ['Shadow', 'Navy ink', '#1B2333'], ['Bead (sun)', 'Soft apricot', '#FFC48A']],
+  'Dark icon': [['Ground', 'Night sky', '#0F1420'], ['Ring and centre', 'Starlight', '#E9EDF4'], ['Shadow', 'Periwinkle', '#93AEDB'], ['Bead (moon)', 'Haze', '#A2ACBD']],
+};
+document.getElementById('iconcolours').innerHTML = Object.entries(ICONC).map(([title, rows]) => {
+  const g = rows[0][2];
+  const body = rows.map(([role, name, h], i) => {
+    const r = ratio(h, g);
+    const cell = i === 0 ? '<span class="rl2">ground</span>' : `${r.toFixed(2)}:1 <span class="badge ${r >= 3 ? 'b-ok' : 'b-soft'}">${r >= 3 ? 'shape ✓' : 'hue-led'}</span>`;
+    return `<tr><td class="sw"><i style="background:${h}"></i></td><td><div class="nm2">${name}</div><div class="rl2">${role}</div></td><td><code>${h}</code></td><td>${cell}</td></tr>`;
+  }).join('');
+  return `<div><h3 style="margin-top:0">${title}</h3><div class="scroll-x"><table><thead><tr><th></th><th>Name / role</th><th>Hex</th><th>vs ground</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+}).join('');
+
+// Palette tables
+const ROLE = { background: 'Background', surface: 'Surface (cards)', text: 'Text', textSecondary: 'Secondary text', accent: 'Accent (fills, controls)', onAccent: 'Text on accent', accentText: 'Accent as text (links)', line: 'Hairline', sun: 'Sun (bead, delight)', moon: 'Moon (dark icon bead)' };
+const CHECK = { text: ['background', 4.5], textSecondary: ['background', 4.5], accentText: ['background', 4.5], onAccent: ['accent', 4.5], accent: ['background', 3], sun: ['background', 3], moon: ['background', 3], line: ['surface', 0], surface: ['background', 0] };
+document.getElementById('palette').innerHTML = ['light', 'dark'].map(mode => {
+  const c = hex(mode);
+  const rows = Object.entries(D[mode]).map(([role, [name, h]]) => {
+    const chk = CHECK[role];
+    let cell = '<span class="rl2">base</span>';
+    if (chk) {
+      const r = ratio(h, c[chk[0]]);
+      const b = chk[1] === 0 ? '<span class="badge b-dec">decorative</span>'
+        : r >= chk[1] ? `<span class="badge b-ok">${chk[1] === 3 ? 'shape ✓' : r >= 7 ? 'AAA' : 'AA'}</span>`
+        : `<span class="badge ${role === 'sun' ? 'b-soft' : 'b-fail'}">${role === 'sun' ? 'mark only' : 'low'}</span>`;
+      cell = `${r.toFixed(2)}:1 <span class="rl2">vs ${chk[0]}</span> ${b}`;
+    }
+    return `<tr><td class="sw"><i style="background:${h}"></i></td><td><div class="nm2">${name}</div><div class="rl2">${ROLE[role]}</div></td><td><code>${h}</code></td><td>${cell}</td></tr>`;
+  }).join('');
+  return `<div><h3 style="margin-top:0">${mode}</h3><div class="scroll-x"><table><thead><tr><th></th><th>Name / role</th><th>Hex</th><th>Contrast</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}).join('');
+</script>
+</body>
+</html>
