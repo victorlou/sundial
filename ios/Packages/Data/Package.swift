@@ -10,8 +10,14 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../Domain"),
+        // ADR-001 1b (i). Spikes S1 and S2 ran on 1.16.4 (ADR-014).
+        .package(url: "https://github.com/powersync-ja/powersync-swift.git", from: "1.17.0"),
     ],
     targets: [
-        .target(name: "Data", dependencies: ["Domain"]),
+        .target(name: "Data", dependencies: [
+            "Domain",
+            .product(name: "PowerSync", package: "powersync-swift"),
+        ]),
+        .testTarget(name: "DataTests", dependencies: ["Data", "Domain"]),
     ]
 )

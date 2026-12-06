@@ -1,5 +1,7 @@
 # Pull request checks (docs/06-environments-and-release.md §4).
-# P0 runs the domain tests only. pgTAP, `supabase db lint`, and the migration check join in P2.
+# Domain tests on Linux; Data and Features tests on macOS (PowerSync's Swift SDK doesn't build on Linux, and
+# Features needs SwiftUI).
+# pgTAP, `supabase db lint`, and the migration check join in P2.
 name: CI
 
 on:
@@ -23,3 +25,18 @@ jobs:
       - uses: actions/checkout@v7
       - name: swift test
         run: swift test --package-path ios/Packages/Domain
+
+  data-tests:
+    name: Data and Features tests
+    # macOS 26 or later: the Data package's platforms (NFR-06). Free for a public repository.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v7
+      - name: Toolchain
+        run: swift --version
+      - name: swift test (Data)
+        run: swift test --package-path ios/Packages/Data
+      - name: swift test (Features)
+        # Swift Build compiles the string catalog, plurals included. The runner's Swift 6.3 defaults to the native build
+        # system, which only copies the .xcstrings file, so strings fall back to their keys. Swift 6.4 defaults to Swift Build.
+        run: swift test --package-path ios/Packages/Features --build-system swiftbuild

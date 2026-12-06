@@ -1,6 +1,6 @@
 # 03 — Domain model
 
-**Status:** Accepted (2026-09-29). Decisions DM-01 to DM-26 are in [§9](#9-decisions).
+**Status:** Accepted (2026-09-29). Decisions DM-01 to DM-28 are in [§9](#9-decisions).
 
 **Builds on:** [01-requirements](01-requirements.md), ADR-003 to ADR-007, ADR-010, ADR-011, and ADR-013.
 
@@ -117,11 +117,11 @@ Whoever holds a code can redeem it, so each account also has a limit on join att
 | `taskId`, `effectiveFrom` | A logical date, always ≥ today when created. For a version written by a server function, today is the caller's `logicalDate` (architecture §4.3). The past is never rewritten (FR-18). |
 | Scope (`ownerProfileId?` / `householdId?`) | Copied from the task, with the same CHECK that exactly one is set (DM-15). The device copies it, and the server copies it again on every write, so a device that was offline during *Change task scope* can't keep the old scope (architecture §5.2). Used for RLS and sync buckets. Only *Change task scope* rewrites it (§3.1). |
 | `anchor` | `fixed` or `floating` |
-| `pattern` | See §5.1 |
+| `pattern` | See §5.1. Stored as one JSON value (DM-27). |
 | `slotIds` | 1 or more. Floating allows exactly 1 (DM-04). |
 | `slotMap?` | Only on a **remap version**: old slot ID → new slot ID (§5.10) |
 | `missPolicy` | `vanish`, `markMissed`, or `carryOver`. Floating forces `carryOver` (DM-04). |
-| `assignment` | `personal` (implicitly the owner), `each(profileIds)`, or `anyOf(profileIds)` (DM-02) |
+| `assignment` | `personal` (implicitly the owner), `each(profileIds)`, or `anyOf(profileIds)` (DM-02). Stored as `assignment_kind` and `profile_ids` (DM-27). |
 | `floatingSeed?` | The first due date when there's no history yet ("when did you last do it?" + N). Required on every floating version; the editor defaults it to `effectiveFrom`. The engine uses the seed of today's version (§5.5). |
 
 The version **in effect** on date *d* is the one with the greatest `effectiveFrom ≤ d`.
@@ -258,7 +258,7 @@ logicalDate = wall.date        if wall.timeOfDay ≥ dayStart
 
 Floating versions use only `every n`. The interval is n days, 7n days, or n calendar months (clamped, DM-06).
 
-An undated to-do keeps its due date through edits that keep its lane, so an edit never reopens a done to-do or resets its overdue count. Moving it to another slot keeps its history too: the task editor writes a remap version (§5.10, DM-25), so a done to-do stays done and an overdue one keeps its count. A version that changes the slot without a `slotMap` starts a new lane, like any slot change (§5.2).
+An undated to-do keeps its due date through edits that keep its lane, so an edit never reopens a done to-do or resets its overdue count. Moving it to another slot keeps its history too: the task editor writes a remap version (§5.10, DM-25), so a done to-do stays done and an overdue one keeps its count. A version that changes the slot without a `slotMap` starts a new lane, like any slot change (§5.2). Recurring tasks move the same way (DM-28).
 
 ### 5.2 Which lanes exist on date *d*
 Take the version in effect on *d*:
@@ -347,8 +347,9 @@ The thresholds are presentation settings and can be tuned without touching the m
 A **remap version** is a rule version that moves a task's lanes to other slots, such as the versions written when a profile joins another household (§3.1). Its `slotMap` records each old slot → new slot.
 - The engine carries each lane across the remap (DM-19). Everywhere in §5, the lane in the old slot before the remap's `effectiveFrom` and the lane in the new slot from that date on are **one lane**. Its actions, due dates, floating `lastResolution` (§5.5), and carry-over backlog (§5.4) continue instead of starting over.
 - If several remap versions follow each other, the lane is carried across each one in turn.
-- Remap versions are first written in P1, by the task editor when it moves a to-do to another slot (DM-25). Join writes them from P3.
-- **Open (decide when build step 4 builds the task editor):** whether moving a recurring task to another slot also writes a remap version, so its streak, backlog, and floating clock follow it. Adding a slot stays a new lane either way (E3).
+- Remap versions are first written in P1, by the task editor (DM-25, DM-28). Join writes them from P3.
+- **Moves in the editor (DM-28):** when an edit replaces exactly one of a task's slots with another and keeps the rest, it's a move. The editor writes a remap version that maps the old slot to the new one, for every kind of task, so a streak, a backlog, a floating clock, and a done to-do all follow it. Any other slot change, such as adding or removing a slot or changing several at once, starts or ends lanes (E3).
+- The editor compares the new slots with the slots in effect before today's edits. A second edit on the same day rewrites the same version (C5), so two moves on one day make one map, and moving back to the first slot leaves none.
 
 ---
 
@@ -464,7 +465,7 @@ Under ADR-001/007, every device writes locally first. PowerSync uploads the queu
 
 ## 9. Decisions
 
-All accepted. DM-01 was accepted through HH-03 (ADR-010). DM-19 to DM-22 come from the board review of 2026-10-01. DM-23 to DM-25 were settled while building the P1 engine, and DM-26 with the P1 design (ADR-015), all on 2026-10-31.
+All accepted. DM-01 was accepted through HH-03 (ADR-010). DM-19 to DM-22 come from the board review of 2026-10-01. DM-23 to DM-25 were settled while building the P1 engine, and DM-26 with the P1 design (ADR-015), all on 2026-10-31. DM-27 was settled while building the P1 repositories, on 2026-12-05. DM-28 was settled while building the P1 task editor, on 2026-12-06.
 
 | # | Decision |
 |---|---|
@@ -494,6 +495,8 @@ All accepted. DM-01 was accepted through HH-03 (ADR-010). DM-19 to DM-22 come fr
 | DM-24 | An undated `once` is due at the start of its lane's run of undated `once` versions, so edits that keep the lane don't reopen it |
 | DM-25 | The task editor moves a to-do to another slot with a remap version, so its history and overdue count follow it |
 | DM-26 | Within a slot, Today lists open items by warning level, most severe first, then resolved items, each group by task title |
+| DM-27 | A rule version stores its `pattern` as one JSON value, and its assignment as `assignment_kind` plus `profile_ids`. An update uploads only the changed columns and merges them one by one (C5), so a pattern split across columns could end up half one device's and half the other's. |
+| DM-28 | When an edit replaces exactly one of a task's slots with another and keeps the rest, the task editor writes a remap version, for every kind of task, so the lane and its history follow the move. Any other slot change starts or ends lanes (E3). |
 
 **Why scope isn't a single `scopeId` column (DM-15):**
 - A column that points to one of two tables can't have a real foreign key in Postgres, so the database couldn't guarantee it points at a valid row.

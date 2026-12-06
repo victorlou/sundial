@@ -1,6 +1,6 @@
 # 08 — Design
 
-**Status:** Draft (2026-12-04). The choices that had real alternatives are in [ADR-015](02-decisions/ADR-015-visual-language.md). The palette (V-1) and the warning look (V-2) are still proposed and open to change. The logo, the brand palette, and type are in [09-brand](09-brand.md).
+**Status:** Draft (2026-12-04). Today and the task editor are built (2026-12-06). The choices that had real alternatives are in [ADR-015](02-decisions/ADR-015-visual-language.md). The palette (V-1) and the warning look (V-2) are still proposed and open to change. The logo, the brand palette, and type are in [09-brand](09-brand.md).
 **Scope:** the P1 screens ([05](05-roadmap.md#p1--solo-mvp-l)): Today, the task editor, Tasks (history), and Settings. Later phases get constraints only ([§10](#10-later-phases-constraints-only)).
 
 Behaviour (what's due, warning levels, order, streaks) is defined in [03-domain-model](03-domain-model.md). This file sets the rules and the state language every screen follows. Layout, sizes, spacing, timings, and exact SF Symbols are decided while building, and the code is their one place.
@@ -18,7 +18,7 @@ Behaviour (what's due, warning levels, order, streaks) is defined in [03-domain-
 
 ## 2. Colour and type
 
-Each token is an asset-catalog colour with a light and a dark variant. Text needs 4.5:1, and marks and control outlines need 3:1, against the surface they sit on. Brand colours and their contrast are in [09 §2](09-brand.md#2-colour); this table maps them to roles and adds the one state colour that isn't part of the brand.
+Each token has a light and a dark value, defined in code (`Palette` in the Features package). Text needs 4.5:1, and marks and control outlines need 3:1, against the surface they sit on. Brand colours and their contrast are in [09 §2](09-brand.md#2-colour); this table maps them to roles and adds the one state colour that isn't part of the brand.
 
 | Token | Used for | Value |
 |---|---|---|
@@ -32,7 +32,13 @@ Each token is an asset-catalog colour with a light and a dark variant. Text need
 | `warnSevere` | The severe mark and tag text, and nothing else | `#B42318` light, `#FF6B61` dark: 6.0 on background and 6.6 on surface (light), 6.6 and 5.9 (dark) |
 | `missed` | The missed mark in the history grid | Same as `secondaryLabel` |
 
-Custom neutrals lose what the system adapts for free, so each one also gets an Increase Contrast variant.
+Custom neutrals lose what the system adapts for free, so the ones that carry meaning also get an Increase Contrast variant. The others already pass with room to spare.
+
+| Token | Increase Contrast, light | Increase Contrast, dark |
+|---|---|---|
+| `secondaryLabel` (and `ring`, `missed`) | `#3D4654`: 8.7 on background, 9.5 on surface | `#C4CCD9`: 11.4 on background, 10.1 on surface |
+| `separator` | `#B8C0CC`: 1.7 on background, 1.8 on surface (decorative) | `#3A4566`: 1.9 on background, 1.7 on surface (decorative) |
+| `accent` | `#2E4670`: 8.6 on background, 9.4 on surface; `onAccent` is 9.4 on it | `#B4C8EA`: 10.9 on background, 9.6 on surface; `onAccent` is 10.9 on it |
 
 **Type:** Newsreader ([09 §3](09-brand.md#3-type)) for large titles only, such as Today's weekday, the Tasks title, and a task's name on its detail screen. It's scaled with `UIFontMetrics`, so it follows Dynamic Type. Everything else is SF Pro through system text styles.
 
@@ -56,7 +62,7 @@ The tick circle at the start of the row carries the state, and a trailing tag sa
 
 ## 4. Today
 
-The app has three tabs: **Today**, **Tasks**, and **Settings**. **+** on Today and Tasks opens the editor (§5).
+The app will have three tabs: **Today**, **Tasks**, and **Settings**. The tab bar arrives with the second tab, so Today is the whole app until then. **+** on Today and Tasks opens the editor (§5).
 
 - **Header:** the weekday as the large title, the date, and the sun's path under them.
 - **The sun's path:**
@@ -84,12 +90,12 @@ The app has three tabs: **Today**, **Tasks**, and **Settings**. **+** on Today a
 ## 5. Task editor
 
 - **A sheet with one form**, opened by **+** or by *Edit*. The **Kind** comes first ([03 §5.6](03-domain-model.md#56-presets-ui-names-only-the-user-can-adjust-any-preset)): each option has a one-line explanation and prefills the rest, so a preset is only a starting point. Kinds are UI names only, so when editing, the form shows the kind that matches the task, or *Custom* if none does.
-- **Repeat** adapts to the pattern ([03 §5.1](03-domain-model.md#51-patterns)). Weeks run Sunday to Saturday (DM-23). Floating kinds ask "When did you last do it?", which sets the seed ([03 §2.7](03-domain-model.md#27-ruleversion-what-makes-occurrences-exist)).
+- **Repeat** adapts to the pattern ([03 §5.1](03-domain-model.md#51-patterns)). Weeks run Sunday to Saturday (DM-23). *Starts* shows only for every 2 or more, where it sets which days the task lands on. Floating kinds ask "When did you last do it?", which sets the seed ([03 §2.7](03-domain-model.md#27-ruleversion-what-makes-occurrences-exist)); it defaults so the task is due today, and it's asked only until the task has a completion or skip, since the engine counts from those after that.
 - **Slots:** pick several, or one where DM-04 allows only one, with a line saying why.
 - **If missed** uses plain names: *Let it go* (vanish), *Count as missed* (markMissed), *Carry over*. Where DM-04 fixes it, it's shown locked.
 - **Icon:** optional, from a curated set of SF Symbols ([03 §2.6](03-domain-model.md#26-task-the-definition-fields-merge-last-writer-wins-per-adr-007)).
 - Validation errors appear inline under their field, in secondary text, not in warning colours.
-- When editing, the form says that changes apply from today and past days stay as they were (FR-18). *Archive* isn't destructive, because history is kept.
+- When editing, the form says that changes apply from today and past days stay as they were (FR-18). *Archive* isn't destructive, because history is kept; it asks once, saying so. Moving a task to another slot keeps its streak and history (DM-28).
 
 ## 6. Tasks (history)
 

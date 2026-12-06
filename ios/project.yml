@@ -58,6 +58,9 @@ schemes:
         Sundial: all
     run:
       config: Debug-Local
+      # Debug only (06 §3): tick it in the scheme to add example tasks to an empty profile.
+      commandLineArguments:
+        "-seedExampleTasks": false
     test:
       config: Debug-Local
     profile:
@@ -72,6 +75,9 @@ schemes:
         Sundial: all
     run:
       config: Debug-Dev
+      # Debug only (06 §3): tick it in the scheme to add example tasks to an empty profile.
+      commandLineArguments:
+        "-seedExampleTasks": false
     test:
       config: Debug-Dev
     profile:

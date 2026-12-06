@@ -6,7 +6,7 @@ It's built in SwiftUI, with a Supabase + PowerSync backend for sync.
 
 ## Status
 
-P0 (foundations) is done. P1, a solo app with no account or sync, is next. The phases and what each includes are in the [roadmap](docs/05-roadmap.md).
+P0 (foundations) is done. P1, a solo app with no account or sync, is in progress. The phases and what each includes are in the [roadmap](docs/05-roadmap.md).
 
 ## Where to look
 
