@@ -37,4 +37,6 @@ jobs:
       - name: swift test (Data)
         run: swift test --package-path ios/Packages/Data
       - name: swift test (Features)
-        run: swift test --package-path ios/Packages/Features
+        # Swift Build compiles the string catalog, plurals included. The runner's Swift 6.3 defaults to the native build
+        # system, which only copies the .xcstrings file, so strings fall back to their keys. Swift 6.4 defaults to Swift Build.
+        run: swift test --package-path ios/Packages/Features --build-system swiftbuild
