@@ -148,6 +148,20 @@ struct Fixture {
         }
     }
 
+    @Test func titlesAreTrimmedAndCantBeBlank() async throws {
+        try await Fixture.with { f in
+            await #expect(throws: RepositoryError.emptyName) { try await f.task("  ", .habit, .days(every: 1, start: Week.mon)) }
+            let floss = try await f.task(" Floss ", .habit, .days(every: 1, start: Week.mon))
+            var task = try #require(try await f.store.tasks.record(of: floss)).task
+            #expect(task.title == "Floss")
+            task.title = "\n"
+            await #expect(throws: RepositoryError.emptyName) { try await f.store.tasks.updateTask(task) }
+            task.title = "Floss daily "
+            try await f.store.tasks.updateTask(task)
+            #expect(try await f.store.tasks.record(of: floss)?.task.title == "Floss daily")
+        }
+    }
+
     @Test func invalidRulesAreRefused() async throws {
         try await Fixture.with { f in
             let floss = try await f.task("Floss", .habit, .days(every: 1, start: Week.mon))

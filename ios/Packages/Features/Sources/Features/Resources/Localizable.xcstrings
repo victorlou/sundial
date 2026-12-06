@@ -163,26 +163,248 @@
     },
     "%lld snoozed": {},
     "1 week": {},
+    "Add a task": {
+      "comment": "The + button on Today, and the button in its empty state."
+    },
+    "Add a title.": {
+      "comment": "Editor: under the title when it is blank."
+    },
     "All done for today.": {},
     "Anytime": {},
+    "Archive": {
+      "comment": "Editor: hides a task and keeps its history."
+    },
+    "Archive %@?": {
+      "comment": "Editor: the archive confirmation’s title, with the task’s title."
+    },
     "Back %@": {
       "comment": "When a snoozed item comes back: a short weekday (Sat) or a short date (Oct 12)."
     },
     "Cancel": {},
+    "Carry over": {
+      "comment": "If missed: the item stays on Today until it is done."
+    },
+    "Changes apply from today. Past days stay as they were.": {
+      "comment": "Editor footer when editing a task."
+    },
     "Collapsed": {},
+    "Comes back a while after you last did it.": {
+      "comment": "Explains the Every so often kind."
+    },
+    "Couldn’t archive the task. Try again.": {
+      "comment": "Editor: archiving failed."
+    },
     "Couldn’t load Today.": {},
+    "Couldn’t open the task.": {
+      "comment": "Editor: loading failed."
+    },
     "Couldn’t save that. Try again.": {},
+    "Couldn’t save the task. Try again.": {
+      "comment": "Editor: saving failed."
+    },
+    "Count as missed": {
+      "comment": "If missed: the day counts as missed in history and streaks."
+    },
+    "Custom": {
+      "comment": "Editor: the kind shown when a task matches none of the kinds."
+    },
     "Custom…": {},
+    "Day": {
+      "comment": "Editor: the day of the month a monthly task lands on."
+    },
+    "Day of the month": {
+      "comment": "Editor: a monthly task lands on a numbered day."
+    },
+    "Days": {
+      "comment": "Editor: repeat unit."
+    },
     "Done": {
       "comment": "A slot header when nothing is left in it, and the action that ticks an item."
     },
+    "Due": {
+      "comment": "Editor: a to-do’s due date."
+    },
+    "Due date": {
+      "comment": "Editor: whether a to-do has a due date."
+    },
+    "Edit": {
+      "comment": "Opens the task editor from a row on Today."
+    },
+    "Edit task": {
+      "comment": "Editor title when editing a task."
+    },
+    "Every %lld days": {
+      "comment": "Editor: the repeat stepper.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Every day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Every %lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Every %lld months": {
+      "comment": "Editor: the repeat stepper.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Every month"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Every %lld months"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Every %lld weeks": {
+      "comment": "Editor: the repeat stepper.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Every week"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Every %lld weeks"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Every so often": {
+      "comment": "A kind of task: floating, comes back after it is done."
+    },
+    "Every so often tasks always carry over: the next time counts from when you do it.": {
+      "comment": "Editor: why If missed is locked."
+    },
+    "Every so often tasks have one slot, so they have one place on Today.": {
+      "comment": "Editor: why only one slot can be picked."
+    },
     "Expanded": {},
+    "First": {
+      "comment": "Editor: the first weekday of the month."
+    },
+    "Fourth": {
+      "comment": "Editor: the fourth weekday of the month."
+    },
+    "Habit": {
+      "comment": "A kind of task: missed days count."
+    },
     "Hides this slot’s items until tomorrow": {},
+    "Icon": {
+      "comment": "Editor: the task’s optional icon."
+    },
+    "If missed": {
+      "comment": "Editor: what happens when an item isn’t done on its day."
+    },
+    "It leaves Today. Its history is kept.": {
+      "comment": "Editor: the archive confirmation."
+    },
+    "Kind": {
+      "comment": "Editor: the kind of task, which prefills the rest."
+    },
+    "Last": {
+      "comment": "Editor: the last weekday of the month."
+    },
+    "Let it go": {
+      "comment": "If missed: the item goes away without counting."
+    },
+    "Months": {
+      "comment": "Editor: repeat unit."
+    },
+    "New task": {
+      "comment": "Editor title for a new task."
+    },
+    "Nice to do": {
+      "comment": "A kind of task: lets it go if missed."
+    },
+    "None": {
+      "comment": "Editor: no icon."
+    },
+    "Notes": {
+      "comment": "Editor: optional notes."
+    },
     "Nothing due today.": {},
     "Nothing here yet.": {},
+    "On": {
+      "comment": "Editor: how a monthly task picks its day."
+    },
+    "On a schedule. If missed, it lets it go.": {
+      "comment": "Explains the Nice to do kind."
+    },
+    "On a schedule. If missed, it waits for you.": {
+      "comment": "Explains the Routine chore kind."
+    },
+    "Once. It waits until it’s done.": {
+      "comment": "Explains the To-do kind."
+    },
+    "Pick a day of the month.": {
+      "comment": "Editor: under Repeat."
+    },
+    "Pick a slot.": {
+      "comment": "Editor: under Slots when none is picked."
+    },
+    "Pick at least one day.": {
+      "comment": "Editor: under Repeat when no weekday is picked."
+    },
+    "Pick one slot.": {
+      "comment": "Editor: under Slots for an Every so often task."
+    },
+    "Pick today or a later date.": {
+      "comment": "Editor: under Repeat when a to-do is due in the past."
+    },
+    "Repeat": {
+      "comment": "Editor: how often a task comes back."
+    },
+    "Repeat at least every 1.": {
+      "comment": "Editor: under Repeat."
+    },
+    "Routine chore": {
+      "comment": "A kind of task: on a schedule, carried over."
+    },
+    "Save": {
+      "comment": "Editor: saves the task."
+    },
+    "Second": {
+      "comment": "Editor: the second weekday of the month."
+    },
     "Shows this slot’s items": {},
     "Skip": {},
     "Skipped": {},
+    "Slots": {
+      "comment": "Editor: the parts of the day the task shows in."
+    },
     "Snooze": {},
     "Snooze %@": {
       "comment": "The title of the custom snooze sheet: the task's title."
@@ -212,9 +434,51 @@
     },
     "Snooze for…": {},
     "Snooze until tomorrow": {},
+    "Something you mean to keep up. Missed days count.": {
+      "comment": "Explains the Habit kind."
+    },
+    "Starts": {
+      "comment": "Editor: the date an every-N repeat counts from."
+    },
+    "Starts sets which days it lands on.": {
+      "comment": "Editor footer under Repeat."
+    },
+    "Third": {
+      "comment": "Editor: the third weekday of the month."
+    },
+    "This repeat can’t be saved.": {
+      "comment": "Editor: under Repeat, for any other problem."
+    },
+    "This task can’t be found.": {
+      "comment": "Editor: the task was deleted or archived elsewhere."
+    },
+    "Title": {
+      "comment": "Editor: the task’s title."
+    },
+    "To-do": {
+      "comment": "A kind of task: once."
+    },
     "Tomorrow": {},
     "Undo": {},
-    "Unsnooze": {}
+    "Unsnooze": {},
+    "Weekday": {
+      "comment": "Editor: a monthly task lands on the nth weekday; and the weekday picker."
+    },
+    "Weeks": {
+      "comment": "Editor: repeat unit."
+    },
+    "When did you last do it?": {
+      "comment": "Editor: sets when an Every so often task is first due."
+    },
+    "Which": {
+      "comment": "Editor: first, second, third, fourth, or last weekday."
+    },
+    "Without a date, it’s on Today until it’s done.": {
+      "comment": "Editor footer for a to-do."
+    },
+    "Your own mix of repeat and If missed.": {
+      "comment": "Explains Custom."
+    }
   },
   "version": "1.0"
 }

@@ -6,6 +6,7 @@ public struct TodayView: View {
     private let model: TodayModel
     @State private var customSnooze: TodayItem?
     @State private var showsSnoozed = false
+    @State private var editor: TaskEditorModel?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init(model: TodayModel) {
@@ -13,6 +14,20 @@ public struct TodayView: View {
     }
 
     public var body: some View {
+        NavigationStack {
+            list
+                .toolbar {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button(L("Add a task"), systemImage: "plus") { editor = model.editor(.new) }
+                    }
+                }
+        }
+        .tint(Palette.accent)
+        .sheet(item: $editor) { TaskEditorView(model: $0) }
+        .task { await model.start() }
+    }
+
+    private var list: some View {
         List {
             if let date = model.date {
                 TodayHeader(date: date, resolved: model.progress.resolved, total: model.progress.total)
@@ -28,12 +43,18 @@ public struct TodayView: View {
                     .onTapGesture { model.dismissError() }
             }
             if let empty = emptyMessage {
-                Text(empty)
-                    .font(.body)
-                    .foregroundStyle(Palette.secondaryLabel)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(empty)
+                        .font(.body)
+                        .foregroundStyle(Palette.secondaryLabel)
+                    if model.content == .noTasks {
+                        Button(L("Add a task")) { editor = model.editor(.new) }
+                            .buttonStyle(.bordered)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
             }
             if let date = model.date {
                 ForEach(model.sections, id: \.slot?.id) { section in
@@ -47,7 +68,6 @@ public struct TodayView: View {
         #endif
         .scrollContentBackground(.hidden)
         .background(Palette.background)
-        .tint(Palette.accent)
         .animation(reduceMotion ? nil : .snappy(duration: 0.3), value: model.sections)
         .sensoryFeedback(trigger: model.feedback) { _, new in
             switch new?.kind {
@@ -62,7 +82,6 @@ public struct TodayView: View {
                 Task { await model.snooze(item, days: days) }
             }
         }
-        .task { await model.start() }
     }
 
     private var emptyMessage: String? {
@@ -121,7 +140,8 @@ public struct TodayView: View {
                 case .days(let days): Task { await model.snooze(item, days: days) }
                 case .custom: customSnooze = item
                 }
-            }
+            },
+            onEdit: { editor = model.editor(.edit(item.task.id)) }
         )
         .listRowBackground(Palette.surface)
     }

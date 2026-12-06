@@ -69,7 +69,7 @@ The **recurrence engine** is the heart of the app, but it isn't a *technical* un
 1. **Domain engine with tests E1–E6** (done 2026-10-31)
 2. Repositories (done 2026-12-05)
 3. Today view (done 2026-12-06)
-4. Task editor
+4. Task editor (done 2026-12-06)
 5. History
 6. Settings: slots and the day start, as design §7 describes
 

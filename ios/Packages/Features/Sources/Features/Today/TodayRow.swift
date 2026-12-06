@@ -10,6 +10,7 @@ struct TodayRow: View {
     let onToggle: () -> Void
     let onSkip: () -> Void
     let onSnooze: (SnoozeChoice) -> Void
+    let onEdit: () -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -59,6 +60,8 @@ struct TodayRow: View {
                 Button(L("Skip"), systemImage: "forward.end", action: onSkip)
                 if canSnooze { SnoozeMenu(onSnooze: onSnooze) }
             }
+            Divider()
+            Button(L("Edit"), systemImage: "pencil", action: onEdit)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(TodayCopy.accessibilityLabel(for: item, today: today))
@@ -74,6 +77,7 @@ struct TodayRow: View {
                     }
                 }
             }
+            Button(L("Edit"), action: onEdit)
         }
     }
 }

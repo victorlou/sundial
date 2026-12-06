@@ -1,6 +1,6 @@
 # 08 — Design
 
-**Status:** Draft (2026-12-04). Today is built (2026-12-06). The choices that had real alternatives are in [ADR-015](02-decisions/ADR-015-visual-language.md). The palette (V-1) and the warning look (V-2) are still proposed and open to change. The logo, the brand palette, and type are in [09-brand](09-brand.md).
+**Status:** Draft (2026-12-04). Today and the task editor are built (2026-12-06). The choices that had real alternatives are in [ADR-015](02-decisions/ADR-015-visual-language.md). The palette (V-1) and the warning look (V-2) are still proposed and open to change. The logo, the brand palette, and type are in [09-brand](09-brand.md).
 **Scope:** the P1 screens ([05](05-roadmap.md#p1--solo-mvp-l)): Today, the task editor, Tasks (history), and Settings. Later phases get constraints only ([§10](#10-later-phases-constraints-only)).
 
 Behaviour (what's due, warning levels, order, streaks) is defined in [03-domain-model](03-domain-model.md). This file sets the rules and the state language every screen follows. Layout, sizes, spacing, timings, and exact SF Symbols are decided while building, and the code is their one place.
@@ -90,12 +90,12 @@ The app will have three tabs: **Today**, **Tasks**, and **Settings**. The tab ba
 ## 5. Task editor
 
 - **A sheet with one form**, opened by **+** or by *Edit*. The **Kind** comes first ([03 §5.6](03-domain-model.md#56-presets-ui-names-only-the-user-can-adjust-any-preset)): each option has a one-line explanation and prefills the rest, so a preset is only a starting point. Kinds are UI names only, so when editing, the form shows the kind that matches the task, or *Custom* if none does.
-- **Repeat** adapts to the pattern ([03 §5.1](03-domain-model.md#51-patterns)). Weeks run Sunday to Saturday (DM-23). Floating kinds ask "When did you last do it?", which sets the seed ([03 §2.7](03-domain-model.md#27-ruleversion-what-makes-occurrences-exist)).
+- **Repeat** adapts to the pattern ([03 §5.1](03-domain-model.md#51-patterns)). Weeks run Sunday to Saturday (DM-23). *Starts* shows only for every 2 or more, where it sets which days the task lands on. Floating kinds ask "When did you last do it?", which sets the seed ([03 §2.7](03-domain-model.md#27-ruleversion-what-makes-occurrences-exist)); it defaults so the task is due today, and it's asked only until the task has a completion or skip, since the engine counts from those after that.
 - **Slots:** pick several, or one where DM-04 allows only one, with a line saying why.
 - **If missed** uses plain names: *Let it go* (vanish), *Count as missed* (markMissed), *Carry over*. Where DM-04 fixes it, it's shown locked.
 - **Icon:** optional, from a curated set of SF Symbols ([03 §2.6](03-domain-model.md#26-task-the-definition-fields-merge-last-writer-wins-per-adr-007)).
 - Validation errors appear inline under their field, in secondary text, not in warning colours.
-- When editing, the form says that changes apply from today and past days stay as they were (FR-18). *Archive* isn't destructive, because history is kept.
+- When editing, the form says that changes apply from today and past days stay as they were (FR-18). *Archive* isn't destructive, because history is kept; it asks once, saying so. Moving a task to another slot keeps its streak and history (DM-28).
 
 ## 6. Tasks (history)
 

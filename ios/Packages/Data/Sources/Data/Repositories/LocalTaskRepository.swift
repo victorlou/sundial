@@ -59,7 +59,7 @@ public struct LocalTaskRepository: TaskRepository, ActionRepository {
     public func createTask(_ draft: TaskDraft, firstVersion rule: RuleDraft, today: LogicalDate) async throws -> TaskID {
         let id = TaskID(rawValue: Stored.newID())
         let task = TaskDefinition(
-            id: id, scope: draft.scope, title: draft.title, notes: draft.notes, icon: draft.icon, points: draft.points,
+            id: id, scope: draft.scope, title: try LocalHomeRepository.validName(draft.title), notes: draft.notes, icon: draft.icon, points: draft.points,
             createdByProfileId: draft.createdByProfileId
         )
         let version = try Self.version(rule, task: task, today: today)
@@ -92,11 +92,12 @@ public struct LocalTaskRepository: TaskRepository, ActionRepository {
     }
 
     public func updateTask(_ task: TaskDefinition) async throws {
+        let title = try LocalHomeRepository.validName(task.title)
         try await db.writeTransaction { tx in
             try tx.requireRow("tasks", task.id.rawValue)
             try tx.execute(
                 sql: "UPDATE tasks SET title = ?, notes = ?, icon = ?, points = ? WHERE id = ?",
-                parameters: [task.title, task.notes, task.icon, task.points, task.id.rawValue]
+                parameters: [title, task.notes, task.icon, task.points, task.id.rawValue]
             )
         }
     }

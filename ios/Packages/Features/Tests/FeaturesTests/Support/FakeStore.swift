@@ -26,6 +26,8 @@ final class FakeStore: HomeRepository, TaskRepository, ActionRepository, Logical
     private var nextID = 0
     var failsWrites = false
 
+    struct WriteFailed: Error {}
+
     init(_ records: [TaskRecord], today: LogicalDate) {
         self.records = records
         date = today
@@ -89,14 +91,78 @@ final class FakeStore: HomeRepository, TaskRepository, ActionRepository, Logical
         lock.withLock { records.first { $0.task.id == id } }
     }
 
-    func createTask(_ task: TaskDraft, firstVersion: RuleDraft, today: LogicalDate) async throws -> TaskID { "new" }
-    func saveVersion(_ rule: RuleDraft, for task: TaskID, today: LogicalDate) async throws -> RuleVersionID { "new" }
-    func updateTask(_ task: TaskDefinition) async throws {}
-    func archiveTask(_ id: TaskID) async throws {}
+    private var createdTasks: [(TaskDraft, RuleDraft)] = []
+    private var savedVersions: [(TaskID, RuleDraft)] = []
+    private var updatedTasks: [TaskDefinition] = []
+    private var archivedIDs: [TaskID] = []
+
+    var created: [(task: TaskDraft, rule: RuleDraft)] { lock.withLock { createdTasks.map { ($0.0, $0.1) } } }
+    var saved: [(task: TaskID, rule: RuleDraft)] { lock.withLock { savedVersions.map { ($0.0, $0.1) } } }
+    var updated: [TaskDefinition] { lock.withLock { updatedTasks } }
+    var archived: [TaskID] { lock.withLock { archivedIDs } }
+
+    static func version(_ rule: RuleDraft, task: TaskID) -> RuleVersion {
+        RuleVersion(
+            id: RuleVersionID(rawValue: "\(task.rawValue)@\(rule.effectiveFrom)"), taskId: task, effectiveFrom: rule.effectiveFrom,
+            anchor: rule.anchor, pattern: rule.pattern, slotIds: rule.slotIds, slotMap: rule.slotMap, missPolicy: rule.missPolicy,
+            assignment: rule.assignment, floatingSeed: rule.floatingSeed
+        )
+    }
+
+    func createTask(_ task: TaskDraft, firstVersion: RuleDraft, today: LogicalDate) async throws -> TaskID {
+        let id: TaskID = try lock.withLock {
+            if failsWrites { throw WriteFailed() }
+            nextID += 1
+            let id = TaskID(rawValue: "task-\(nextID)")
+            createdTasks.append((task, firstVersion))
+            let definition = TaskDefinition(id: id, scope: task.scope, title: task.title, notes: task.notes, icon: task.icon,
+                                            createdByProfileId: task.createdByProfileId)
+            records.append(TaskRecord(task: definition, versions: [Self.version(firstVersion, task: id)], actions: []))
+            return id
+        }
+        changed()
+        return id
+    }
+
+    func saveVersion(_ rule: RuleDraft, for task: TaskID, today: LogicalDate) async throws -> RuleVersionID {
+        let version = Self.version(rule, task: task)
+        try lock.withLock {
+            if failsWrites { throw WriteFailed() }
+            savedVersions.append((task, rule))
+            records = records.map { record in
+                record.task.id == task
+                    ? TaskRecord(task: record.task, versions: record.versions.filter { $0.effectiveFrom != rule.effectiveFrom } + [version],
+                                 actions: record.actions)
+                    : record
+            }
+        }
+        changed()
+        return version.id
+    }
+
+    func updateTask(_ task: TaskDefinition) async throws {
+        try lock.withLock {
+            if failsWrites { throw WriteFailed() }
+            updatedTasks.append(task)
+            records = records.map { $0.task.id == task.id ? TaskRecord(task: task, versions: $0.versions, actions: $0.actions) : $0 }
+        }
+        changed()
+    }
+
+    func archiveTask(_ id: TaskID) async throws {
+        try lock.withLock {
+            if failsWrites { throw WriteFailed() }
+            archivedIDs.append(id)
+            records = records.map { record in
+                var task = record.task
+                if task.id == id { task.isArchived = true }
+                return TaskRecord(task: task, versions: record.versions, actions: record.actions)
+            }
+        }
+        changed()
+    }
 
     // MARK: ActionRepository
-
-    struct WriteFailed: Error {}
 
     func record(_ action: ActionDraft, today: LogicalDate) async throws -> ActionID {
         let id: ActionID = try lock.withLock {
