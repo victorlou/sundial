@@ -145,6 +145,9 @@ public protocol ActionRepository: Sendable {
 /// Today's logical date for a profile (domain model §4). It never goes backwards on a device (DM-20).
 public protocol LogicalDateProvider: Sendable {
     func logicalDate(for profile: Profile) async throws -> LogicalDate
+    /// The date now, then each time it changes: at the profile's day start, when the time zone or the clock
+    /// changes, or when the day start is edited (architecture §4.1).
+    func observeLogicalDate(for profile: ProfileID) -> AsyncThrowingStream<LogicalDate, Error>
 }
 
 public enum RepositoryError: Error, Hashable, Sendable {

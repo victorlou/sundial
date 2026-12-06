@@ -223,12 +223,43 @@ public struct RecurrenceEngine: Sendable {
         guard version.allowsSnooze else { return state }
         let snoozes = (actionsByLane[state.lane] ?? []).filter { $0.kind == .snooze && $0.snoozeUntil != nil }
         guard let latest = snoozes.max(by: { ($0.actedOn, $0.snoozeUntil!, $0.id) < ($1.actedOn, $1.snoozeUntil!, $1.id) }),
-              let until = latest.snoozeUntil, today < until,
-              !resolving(state.lane).contains(where: { $0.actedOn >= latest.actedOn })
+              let until = latest.snoozeUntil, isHiding(latest)
         else { return state }
         var hidden = state
         hidden.snoozedUntil = until
         return hidden
+    }
+
+    /// A snooze would hide its lane today if it were the latest: it hasn't run out, and nothing has resolved the lane since.
+    func isHiding(_ snooze: OccurrenceAction) -> Bool {
+        guard let until = snooze.snoozeUntil, today < until else { return false }
+        let lane = Lane(
+            taskId: snooze.taskId,
+            assignee: snooze.assigneeProfileId.map { .profile($0) } ?? .shared,
+            slotId: Self.canonical(snooze.slotId, remaps: remaps, after: nil)
+        )
+        return !resolving(lane).contains { $0.actedOn >= snooze.actedOn }
+    }
+
+    // MARK: Undo and unsnooze (E6, §5.8)
+
+    /// The actions behind the lane's done or skipped state today, so Undo can revoke them all: both ticks if two
+    /// were recorded (C1). Empty if the lane isn't resolved today.
+    ///
+    /// A fixed lane due today is resolved by the actions on today's occurrence. Any other lane shows as resolved
+    /// because of actions acted on today. Revoking what this returns brings back the open item.
+    public func resolvingActions(of lane: Lane) -> [OccurrenceAction] {
+        guard let index = versionIndex(on: today), let state = state(of: lane), state.resolution != .open else { return [] }
+        let version = versions[index]
+        let exact = version.anchor == .fixed && version.missPolicy != .carryOver && generates(index, today, lane)
+        return resolving(lane).filter { exact ? $0.occurrenceDate == today : $0.actedOn == today }
+    }
+
+    /// The snoozes hiding the lane today, so Unsnooze can revoke them. More than one when an earlier snooze would
+    /// take over once the latest is gone. Empty if the lane isn't snoozed.
+    public func activeSnoozes(of lane: Lane) -> [OccurrenceAction] {
+        guard state(of: lane)?.isSnoozed == true else { return [] }
+        return (actionsByLane[lane] ?? []).filter { $0.kind == .snooze && isHiding($0) }
     }
 }
 

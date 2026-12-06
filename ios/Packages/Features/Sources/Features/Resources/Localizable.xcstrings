@@ -1,0 +1,220 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ · %lld of %lld": {
+      "comment": "The date with how many of Today's items are done, shown briefly after tapping the sun's path."
+    },
+    "%@, %lld days late, mild": {
+      "comment": "VoiceOver: task title, days late, warning level.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %#@days@, mild"
+          },
+          "substitutions": {
+            "days": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day late"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days late"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@, %lld days late, severe": {
+      "comment": "VoiceOver: task title, days late, warning level.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %#@days@, severe"
+          },
+          "substitutions": {
+            "days": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day late"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days late"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@, %lld days late, strong": {
+      "comment": "VoiceOver: task title, days late, warning level.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %#@days@, strong"
+          },
+          "substitutions": {
+            "days": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day late"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days late"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@, done": {},
+    "%@, not done": {},
+    "%@, skipped": {},
+    "%@, snoozed, back %@": {
+      "comment": "VoiceOver: task title, then a weekday (Saturday) or a date (October 12)."
+    },
+    "%lld days": {
+      "comment": "A snooze length.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days late": {
+      "comment": "The tag on an overdue item.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day late"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days late"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld left": {
+      "comment": "A slot header: how many items are still open."
+    },
+    "%lld of %lld done": {
+      "comment": "VoiceOver, for the sun's path."
+    },
+    "%lld snoozed": {},
+    "1 week": {},
+    "All done for today.": {},
+    "Anytime": {},
+    "Back %@": {
+      "comment": "When a snoozed item comes back: a short weekday (Sat) or a short date (Oct 12)."
+    },
+    "Cancel": {},
+    "Collapsed": {},
+    "Couldn’t load Today.": {},
+    "Couldn’t save that. Try again.": {},
+    "Custom…": {},
+    "Done": {
+      "comment": "A slot header when nothing is left in it, and the action that ticks an item."
+    },
+    "Expanded": {},
+    "Hides this slot’s items until tomorrow": {},
+    "Nothing due today.": {},
+    "Nothing here yet.": {},
+    "Shows this slot’s items": {},
+    "Skip": {},
+    "Skipped": {},
+    "Snooze": {},
+    "Snooze %@": {
+      "comment": "The title of the custom snooze sheet: the task's title."
+    },
+    "Snooze for %lld days": {
+      "comment": "VoiceOver action.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Snooze for %lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Snooze for %lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Snooze for…": {},
+    "Snooze until tomorrow": {},
+    "Tomorrow": {},
+    "Undo": {},
+    "Unsnooze": {}
+  },
+  "version": "1.0"
+}

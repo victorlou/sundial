@@ -52,11 +52,51 @@ public final class LocalStore: Sendable {
 public struct DeviceClock: Sendable {
     public var now: @Sendable () -> Date
     public var timeZone: @Sendable () -> TimeZone
+    /// Signals each time the user or the network changes the time zone or the clock.
+    public var changes: @Sendable () -> AsyncStream<Void>
+    /// Returns once the clock has reached the instant. Throws if the task is cancelled first.
+    public var sleep: @Sendable (_ until: Date) async throws -> Void
 
-    public init(now: @escaping @Sendable () -> Date, timeZone: @escaping @Sendable () -> TimeZone) {
+    public init(
+        now: @escaping @Sendable () -> Date,
+        timeZone: @escaping @Sendable () -> TimeZone,
+        changes: @escaping @Sendable () -> AsyncStream<Void> = DeviceClock.systemChanges,
+        sleep: @escaping @Sendable (_ until: Date) async throws -> Void = DeviceClock.continuousSleep
+    ) {
         self.now = now
         self.timeZone = timeZone
+        self.changes = changes
+        self.sleep = sleep
     }
 
     public static let system = DeviceClock(now: { Date() }, timeZone: { TimeZone.current })
+
+    /// `NSSystemTimeZoneDidChange` and `NSSystemClockDidChange`.
+    @Sendable public static func systemChanges() -> AsyncStream<Void> {
+        AsyncStream { continuation in
+            let center = NotificationCenter.default
+            let observers = Observers(
+                [Notification.Name.NSSystemTimeZoneDidChange, .NSSystemClockDidChange].map { name in
+                    center.addObserver(forName: name, object: nil, queue: nil) { _ in
+                        // The cached zone stays stale until reset.
+                        NSTimeZone.resetSystemTimeZone()
+                        continuation.yield()
+                    }
+                }
+            )
+            continuation.onTermination = { _ in observers.tokens.forEach(center.removeObserver) }
+        }
+    }
+
+    /// Sleeps on the continuous clock, which keeps counting while the app is suspended, so a wake after the
+    /// instant returns straight away.
+    @Sendable public static func continuousSleep(until instant: Date) async throws {
+        let seconds = max(0, instant.timeIntervalSinceNow)
+        try await Task.sleep(for: .seconds(seconds), tolerance: .seconds(1), clock: .continuous)
+    }
+
+    private final class Observers: @unchecked Sendable {
+        let tokens: [any NSObjectProtocol]
+        init(_ tokens: [any NSObjectProtocol]) { self.tokens = tokens }
+    }
 }

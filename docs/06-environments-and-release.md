@@ -82,6 +82,8 @@ Each settings file includes `ios/Config/Base.xcconfig`, which sets the bundle ID
 | Run the backend tests             | `supabase test db` (pgTAP)                                                                                                                                   |
 | Run the domain tests              | `swift test` in `ios/Packages/Domain`                                                                                                                        |
 | Run the data tests                | `swift test` in `ios/Packages/Data`, on a Mac. PowerSync's Swift SDK doesn't build on Linux.                                                                |
+| Run the features tests            | `swift test` in `ios/Packages/Features`, on a Mac                                                                                                            |
+| Example tasks on a simulator      | Debug builds only: the `-seedExampleTasks` launch argument (in the Local and Dev schemes, unticked) adds one task per preset when the profile has none. P1 is local-only, so this is on the device, not in `seed.sql`. |
 | Seed data                         | Deterministic: named example profiles (Alice, Bob, Carol, Dave), one household, and one task per preset. It's the same set used by the domain tests' fixtures. Filled in from P2 as the tables arrive. Until then `seed.sql` is empty. |
 
 
@@ -109,7 +111,7 @@ flowchart LR
 
 | Stage             | Trigger                                                      | Runs on                      | Runs                                                                                                         |
 | ----------------- | ------------------------------------------------------------ | ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Pull request      | push to a PR                                                 | GitHub Actions (Linux; macOS for the Data tests) | Domain tests, Data tests, `supabase db lint`, the migration check (§5), pgTAP against a local Supabase                   |
+| Pull request      | push to a PR                                                 | GitHub Actions (Linux; macOS for the Data and Features tests) | Domain tests, Data tests, Features tests, `supabase db lint`, the migration check (§5), pgTAP against a local Supabase                   |
 | Dev deploy        | merge to `main`                                              | GitHub Actions + Xcode Cloud | `supabase db push` and `supabase functions deploy` to dev, sync streams to the dev PowerSync instance, then a Dev build to TestFlight        |
 | Prod deploy       | a `v*` tag, **after manual approval** (a GitHub environment) | GitHub Actions + Xcode Cloud | **Backend first:** `supabase db push` and `supabase functions deploy` to prod, and sync streams to prod. **Then** the same job starts the Xcode Cloud Prod workflow through the App Store Connect API ([`POST /v1/ciBuildRuns`](https://developer.apple.com/documentation/appstoreconnectapi/post-v1-cibuildruns), with the tag as `sourceBranchOrTag`), which builds to TestFlight. |
 | Keep builds fresh | Monthly schedule                                             | GitHub Actions + Xcode Cloud | A scheduled GitHub Action starts the Prod workflow on the latest Prod tag, through the same API call, because TestFlight builds expire after 90 days. Xcode Cloud's own schedules [can only build a branch](https://developer.apple.com/documentation/xcode/configuring-start-conditions). |
@@ -205,7 +207,7 @@ $0 beyond the Apple Developer Program.
 | Supabase       | Free, 2 projects           | Dev and prod. The dev project pauses after 7 idle days; restore it from the dashboard. |
 | PowerSync      | Free, 2 instances          | Dev and prod                                                                           |
 | Xcode Cloud    | 25 hours a month, included |                                                                                        |
-| GitHub Actions | Free for a public repository | Linux runners, plus macOS for the Data tests                                          |
+| GitHub Actions | Free for a public repository | Linux runners, plus macOS for the Data and Features tests                                         |
 | S3             | A few cents a month        | Backups                                                                                |
 
 

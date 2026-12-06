@@ -58,6 +58,19 @@ public struct LaneState: Hashable, Sendable {
     /// Set while a snooze hides the item (§5.8).
     public var snoozedUntil: LogicalDate?
 
+    public init(
+        lane: Lane, occurrenceDate: LogicalDate, resolution: Resolution, overdueSince: LogicalDate?, daysOverdue: Int,
+        nominalPeriod: Double, snoozedUntil: LogicalDate?
+    ) {
+        self.lane = lane
+        self.occurrenceDate = occurrenceDate
+        self.resolution = resolution
+        self.overdueSince = overdueSince
+        self.daysOverdue = daysOverdue
+        self.nominalPeriod = nominalPeriod
+        self.snoozedUntil = snoozedUntil
+    }
+
     public var isSnoozed: Bool { snoozedUntil != nil }
 
     /// With the default thresholds. Use `WarningLevel(daysOverdue:nominalPeriod:thresholds:)` to tune them.

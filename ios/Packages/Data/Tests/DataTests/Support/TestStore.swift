@@ -2,6 +2,7 @@
 import Domain
 import Foundation
 import PowerSync
+import Testing
 
 /// A temporary on-disk database with the repositories over it. Each test gets its own directory.
 struct TestStore {
@@ -56,14 +57,24 @@ extension DeviceClock {
 
     /// A clock that can be moved, for DayBoundary tests.
     static func movable(_ state: MovableClock) -> DeviceClock {
-        DeviceClock(now: { state.now }, timeZone: { state.timeZone })
+        DeviceClock(now: { state.now }, timeZone: { state.timeZone }, changes: state.changes, sleep: state.sleep)
     }
 }
 
+/// A clock the test moves by hand. Sleepers wake when it's moved past their instant; `announce` stands in for
+/// the system's time zone and clock change notifications.
 final class MovableClock: @unchecked Sendable {
+    private struct Sleeper {
+        let id: UUID
+        let until: Date
+        let continuation: CheckedContinuation<Void, any Error>
+    }
+
     private let lock = NSLock()
     private var _now: Date
     private var _timeZone: TimeZone
+    private var sleepers: [Sleeper] = []
+    private var listeners: [UUID: AsyncStream<Void>.Continuation] = [:]
 
     init(_ now: Date, _ timeZone: TimeZone) {
         _now = now
@@ -73,11 +84,55 @@ final class MovableClock: @unchecked Sendable {
     var now: Date { lock.withLock { _now } }
     var timeZone: TimeZone { lock.withLock { _timeZone } }
 
-    func set(_ now: Date, _ timeZone: TimeZone) {
-        lock.withLock {
+    func set(_ now: Date, _ timeZone: TimeZone, announce: Bool = false) {
+        let (woken, told) = lock.withLock {
             _now = now
             _timeZone = timeZone
+            let woken = sleepers.filter { $0.until <= now }
+            sleepers.removeAll { $0.until <= now }
+            return (woken, announce ? Array(listeners.values) : [])
         }
+        woken.forEach { $0.continuation.resume() }
+        told.forEach { $0.yield() }
+    }
+
+    @Sendable func changes() -> AsyncStream<Void> {
+        let id = UUID()
+        let (stream, continuation) = AsyncStream<Void>.makeStream()
+        lock.withLock { listeners[id] = continuation }
+        continuation.onTermination = { [weak self] _ in self?.lock.withLock { _ = self?.listeners.removeValue(forKey: id) } }
+        return stream
+    }
+
+    @Sendable func sleep(until instant: Date) async throws {
+        let id = UUID()
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+                let ready = lock.withLock {
+                    guard _now < instant else { return true }
+                    sleepers.append(Sleeper(id: id, until: instant, continuation: continuation))
+                    return false
+                }
+                if ready { continuation.resume() }
+            }
+        } onCancel: {
+            let cancelled = lock.withLock {
+                let found = sleepers.first { $0.id == id }
+                sleepers.removeAll { $0.id == id }
+                return found
+            }
+            cancelled?.continuation.resume(throwing: CancellationError())
+        }
+    }
+
+    /// Waits until something sleeps until `instant` and something listens for changes, so a move isn't missed.
+    func waitForSleeper(until instant: Date) async throws {
+        for _ in 0..<500 {
+            let ready = lock.withLock { sleepers.contains { $0.until == instant } && !listeners.isEmpty }
+            if ready { return }
+            try await Task.sleep(for: .milliseconds(10))
+        }
+        Issue.record("Nothing slept until \(instant)")
     }
 
     /// The instant at a wall-clock time in a zone.

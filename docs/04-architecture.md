@@ -155,7 +155,7 @@ sequenceDiagram
 
 - The engine runs on every change. At family scale (about 60 tasks and 10–20k actions a year, ADR-002) that takes well under a frame, so there's no cache (ADR-005).
 - **The Today query never loads the full history.** For each lane it loads the latest resolution, the latest snooze that hasn't been revoked, and every action in the 7-day backfill window (DM-07). Each part of it is an index seek on the actions' lane indexes, never a scan: a PowerSync table is a view that extracts every column from JSON, so one pass over five years of actions takes longer than a frame. A performance test with 5 years of seeded actions covers it (§7), and a property test checks that the window gives the same Today as the full history.
-- `logicalDate` comes from `LogicalDateProvider` (`DayBoundary` in `Data`). It's re-evaluated when the app comes to the foreground, at each profile's day-start boundary, and when the time zone changes, and it never goes backwards (domain model §4).
+- `logicalDate` comes from `LogicalDateProvider` (`DayBoundary` in `Data`), and it never goes backwards (domain model §4). Today follows `observeLogicalDate(for:)`, which emits a new date when the profile's day start passes, when the time zone or the clock changes, and when the day start is edited. It waits for the next day start on the continuous clock, which keeps counting while the app is suspended, so a return to the foreground catches up at once.
 
 
 
@@ -325,10 +325,11 @@ Fields set by the server (`receivedAt`, `recordedByAccountId`) come from a `BEFO
 | ------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Domain  | Swift Testing, `swift test` (no simulator)          | **Every edge case in domain model §3 and §7 as a table-driven test**, plus property-style tests (e.g. "undoing any action restores the previous `TodayItem` set") |
 | Data    | Swift Testing with a temporary PowerSync database   | Repository SQL, row ↔ domain mapping, Import or Discard. A performance test of the Today query (§4.1) with 5 years of seeded actions.                             |
+| Features | Swift Testing, `swift test` on a Mac, with in-memory fakes of the Domain protocols | What each model action writes, and the words and VoiceOver labels of every state in design §3. |
 | Backend | pgTAP (`supabase test db`)                          | RLS allow/deny matrix (§5.2), lifecycle invariants 1–4, trigger-set fields                                                                                        |
 | Sync    | A scripted two-simulator scenario (manual at first, automated before P3) | Conflict cases C1–C11                                                                                                                                             |
 | Downloads | A script against the local PowerSync Service (Docker) | **Download isolation:** with two households, neither downloads any of the other's rows. RLS doesn't cover downloads (§5.1), so this is their only test. |
-| CI      | GitHub Actions                                      | Domain tests on every push, on Linux. Data tests on macOS, because PowerSync's Swift SDK doesn't build on Linux. Backend tests against a local Supabase in Docker.                                                                                     |
+| CI      | GitHub Actions                                      | Domain tests on every push, on Linux. Data and Features tests on macOS, because PowerSync's Swift SDK doesn't build on Linux and Features needs SwiftUI. Backend tests against a local Supabase in Docker.                                                                                     |
 
 ---
 
