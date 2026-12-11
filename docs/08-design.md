@@ -14,7 +14,7 @@ Behaviour (what's due, warning levels, order, streaks) is defined in [03-domain-
 - **Never colour alone** (WCAG 1.4.1). Every state also has a word or a shape, and VoiceOver reads the same words (NFR-07).
 - **Plain and kind copy.** State the facts, with no guilt: "2 days late", "Skipped", "Back Sat", "Nothing due today." No exclamation marks, and no jokes in warnings.
 - **Dynamic Type everywhere.** No fixed row heights. At accessibility sizes, trailing tags wrap under the title.
-- Follows the system light/dark setting. No in-app switch.
+- Follows the system light/dark setting by default. Settings can pick Light or Dark instead, for that device only (FR-63, §7).
 
 ## 2. Colour and type
 
@@ -70,7 +70,7 @@ The app has three tabs: **Today**, **Tasks**, and **Settings**. **+** on Today a
   - No count is shown. Tapping the path shows it briefly after the date (" · 4 of 9"), and VoiceOver always reads "4 of 9 done".
   - The travelled part is in `accent`, which carries the meaning. The sun only marks the position.
   - When everything is resolved, the sun reaches the end (sunset) and the path is solid.
-  - The sun is apricot. In dark mode, a crescent moon in Haze replaces it ([09 §2](09-brand.md#2-colour)).
+  - The sun is apricot. In dark mode it becomes a full moon in Haze: the same round bead, with only the colour changed, as in the mark and the dark app icon ([09 §2](09-brand.md#2-colour), [§4](09-brand.md#4-mark-and-app-icon)).
   - It stays shallow, so it doesn't push the first slot far down.
 - **Slots** are list sections in slot order, Anytime last ([03 §6](03-domain-model.md#6-today-as-a-function)). Each header shows how many are left, or "Done". A slot with nothing today is hidden. Tapping a header collapses the slot until the next day.
 - **Rows:** the circle, the optional icon (§5), the title, and the tag. Tapping a row opens the task's detail (§6).
@@ -108,9 +108,10 @@ The Tasks tab is both the task list and History (FR-20, FR-21).
 
 ## 7. Settings
 
-A standard grouped list: slots (FR-02), the day boundary (FR-19, explained in one line), and the version and build for TestFlight reports.
+A standard grouped list: slots (FR-02), the appearance (FR-63), the day boundary (FR-19, explained in one line), and the version and build for TestFlight reports.
 
 - **Slots:** tap a slot to rename it. Drag to reorder, or use Edit. Removing one asks first, then archives it: its tasks show under Anytime with their history ([03 §5.2](03-domain-model.md#52-which-lanes-exist-on-date-d), DM-19). Anytime can be renamed, but it stays last and can't be removed ([03 §2.5](03-domain-model.md#25-slot)). New slots go after the others, before Anytime.
+- **Appearance:** System, Light, or Dark, with System the default (FR-63). It's kept on the device, not on the profile, so each device can differ and it never syncs.
 - **Day start:** a picker of whole hours. A day start set some other way, not on the hour, is kept and shown as its own choice.
 
 ## 8. Motion and haptics

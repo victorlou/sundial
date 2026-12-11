@@ -5,6 +5,8 @@ public struct RootView: View {
     private let today: TodayModel
     private let tasks: TasksModel
     private let settings: SettingsModel
+    /// Set in Settings (FR-63). System, the default, passes `nil` and follows the device.
+    @AppStorage(Appearance.storageKey) private var appearance: Appearance = .system
 
     public init(today: TodayModel, tasks: TasksModel, settings: SettingsModel) {
         self.today = today
@@ -25,5 +27,6 @@ public struct RootView: View {
             }
         }
         .tint(Palette.accent)
+        .preferredColorScheme(appearance.colorScheme)
     }
 }

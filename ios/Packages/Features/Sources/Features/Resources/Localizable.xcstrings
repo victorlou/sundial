@@ -276,6 +276,9 @@
       "comment": "Settings: the one line that explains the day start."
     },
     "Anytime": {},
+    "Appearance": {
+      "comment": "Settings: the picker for light or dark mode."
+    },
     "Archive": {
       "comment": "Editor: hides a task and keeps its history."
     },
@@ -329,6 +332,9 @@
       "comment": "Editor: the kind shown when a task matches none of the kinds."
     },
     "Custom…": {},
+    "Dark": {
+      "comment": "Settings: the dark appearance."
+    },
     "Day": {
       "comment": "Editor: the day of the month a monthly task lands on."
     },
@@ -547,6 +553,9 @@
     "Let it go": {
       "comment": "If missed: the item goes away without counting."
     },
+    "Light": {
+      "comment": "Settings: the light appearance."
+    },
     "Months": {
       "comment": "Editor: repeat unit."
     },
@@ -688,6 +697,12 @@
     },
     "Starts sets which days it lands on.": {
       "comment": "Editor footer under Repeat."
+    },
+    "System": {
+      "comment": "Settings: the appearance that follows the device’s light or dark setting."
+    },
+    "System follows your device’s light or dark setting.": {
+      "comment": "Settings: the footer under the appearance picker."
     },
     "Tasks": {
       "comment": "The Tasks tab, and the title of its list."

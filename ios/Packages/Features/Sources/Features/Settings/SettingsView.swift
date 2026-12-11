@@ -9,6 +9,8 @@ public struct SettingsView: View {
     @State private var naming: Naming?
     @State private var name = ""
     @State private var removing: Slot?
+    /// Shared with `RootView`, which applies it (FR-63).
+    @AppStorage(Appearance.storageKey) private var appearance: Appearance = .system
 
     public init(model: SettingsModel) {
         self.model = model
@@ -94,6 +96,7 @@ public struct SettingsView: View {
             }
             if model.isLoaded {
                 slots
+                appearanceSection
                 day
                 about
             }
@@ -139,6 +142,17 @@ public struct SettingsView: View {
             Text(L("Slots"))
         } footer: {
             Text(String(localized: "\(model.anytime?.name ?? L("Anytime")) is always last and can’t be removed.", bundle: .module))
+        }
+    }
+
+    private var appearanceSection: some View {
+        Section {
+            Picker(L("Appearance"), selection: $appearance) {
+                ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+            }
+            .listRowBackground(Palette.surface)
+        } footer: {
+            Text(L("System follows your device’s light or dark setting."))
         }
     }
 

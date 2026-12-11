@@ -141,3 +141,23 @@ import Testing
         )
     }
 }
+
+/// FR-63: the appearance setting.
+@Suite struct AppearanceTests {
+    @Test func systemIsTheDefaultAndFollowsTheDevice() {
+        #expect(Appearance.system.colorScheme == nil)
+        #expect(Appearance.light.colorScheme == .light)
+        #expect(Appearance.dark.colorScheme == .dark)
+    }
+
+    /// The raw values are what `UserDefaults` holds, so a rename would reset everyone's choice.
+    @Test func storedValuesDontChange() {
+        #expect(Appearance.storageKey == "appearance")
+        #expect(Appearance.allCases.map(\.rawValue) == ["system", "light", "dark"])
+        #expect(Appearance(rawValue: "sepia") == nil)
+    }
+
+    @Test func titles() {
+        #expect(Appearance.allCases.map(\.title) == ["System", "Light", "Dark"])
+    }
+}
