@@ -1,6 +1,6 @@
 # 01 — Requirements
 
-**Status:** Approved (2026-09-25). Amended by ADR-010 (household membership lifecycle), ADR-011 (deletion), and the board review of 2026-10-01 (glossary, FR-33, FR-41, FR-41d, FR-50, FR-51, NFR-01, NFR-02, NFR-05, NFR-10, non-goals).
+**Status:** Approved (2026-09-25). Amended by ADR-010 (household membership lifecycle), ADR-011 (deletion), and the board review of 2026-10-01 (glossary, FR-33, FR-41, FR-41d, FR-50, FR-51, NFR-01, NFR-02, NFR-05, NFR-10, non-goals). FR-63 was added while building P1 Settings, on 2026-12-11.
 **Constraint IDs** such as A1, R3, or S6′ are cited across the docs. They're defined in [Constraint IDs](#constraint-ids) at the end of this file.
 **Phase tags** (P1–P5) refer to the roadmap in [05-roadmap.md](05-roadmap.md):
 
@@ -81,6 +81,14 @@
 | ----- | ----------------------------------------------------------------------------------- | ----- |
 | FR-20 | Keep the full history of completions, skips, and snoozes (occurrence actions). Nothing is hard-deleted when a user acts (ADR-011).                           | P1    |
 | FR-21 | Show a streak for fixed habits, and the average actual interval for floating tasks. | P1    |
+
+
+### Appearance
+
+
+| ID    | Requirement                                                                                                  | Phase |
+| ----- | ------------------------------------------------------------------------------------------------------------ | ----- |
+| FR-63 | The app follows the system's light or dark setting by default. In Settings, a device can choose Light or Dark instead. | P1    |
 
 
 

@@ -61,7 +61,7 @@ The **recurrence engine** is the heart of the app, but it isn't a *technical* un
 
 | In                                                                                                                                                                                                                                                                                                                                                            | Out                                                                                        |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| A household of one created automatically. Default slots, which can be renamed and reordered, and slots can be added and removed (FR-02). **Tasks with every P1 pattern and preset** (§5.1 and §5.6 of the domain model). Today view with carry-over warnings. Tick, untick, skip, snooze, and backfill (7 days). History with streaks and averages. A day-start setting. Local database in the app's own container (architecture §3). | Accounts, sync, household UI, widgets, notifications, yearly/seasonal tasks, the purge job |
+| A household of one created automatically. Default slots, which can be renamed and reordered, and slots can be added and removed (FR-02). **Tasks with every P1 pattern and preset** (§5.1 and §5.6 of the domain model). Today view with carry-over warnings. Tick, untick, skip, snooze, and backfill (7 days). History with streaks and averages. A day-start setting. An appearance setting (FR-63). Local database in the app's own container (architecture §3). | Accounts, sync, household UI, widgets, notifications, yearly/seasonal tasks, the purge job |
 
 
 **Build order:**
@@ -70,8 +70,8 @@ The **recurrence engine** is the heart of the app, but it isn't a *technical* un
 2. Repositories (done 2026-12-05)
 3. Today view (done 2026-12-06)
 4. Task editor (done 2026-12-06)
-5. History
-6. Settings: slots and the day start, as design §7 describes
+5. History (done 2026-12-11)
+6. Settings: slots and the day start, as design §7 describes (done 2026-12-11)
 
 **Exit (the minimum that proves it works):**
 

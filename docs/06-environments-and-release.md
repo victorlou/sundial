@@ -83,7 +83,7 @@ Each settings file includes `ios/Config/Base.xcconfig`, which sets the bundle ID
 | Run the domain tests              | `swift test` in `ios/Packages/Domain`                                                                                                                        |
 | Run the data tests                | `swift test` in `ios/Packages/Data`, on a Mac. PowerSync's Swift SDK doesn't build on Linux.                                                                |
 | Run the features tests            | `swift test` in `ios/Packages/Features`, on a Mac                                                                                                            |
-| Example tasks on a simulator      | Debug builds only: the `-seedExampleTasks` launch argument (in the Local and Dev schemes, unticked) adds one task per preset when the profile has none. P1 is local-only, so this is on the device, not in `seed.sql`. |
+| Example tasks on a simulator      | Debug builds only: the `-seedExampleTasks` launch argument (in the Local and Dev schemes, unticked) adds example tasks when the profile has none: one per preset, plus a habit in two slots, the repeating ones with about 16 weeks of made-up history so Today has late items and the history grid has something to show. To seed again, delete the app from the simulator first. P1 is local-only, so this is on the device, not in `seed.sql`. |
 | Seed data                         | Deterministic: named example profiles (Alice, Bob, Carol, Dave), one household, and one task per preset. It's the same set used by the domain tests' fixtures. Filled in from P2 as the tables arrive. Until then `seed.sql` is empty. |
 
 

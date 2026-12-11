@@ -1,12 +1,11 @@
 import SwiftUI
 
 /// The sun's path (design §4): progress through the items Today shows, not the clock. The travelled part is in
-/// `accent`, which carries the meaning; the sun (a moon in dark mode) only marks the position. When everything
+/// `accent`, which carries the meaning; the sun (a full moon in dark mode) only marks the position. When everything
 /// is resolved the sun reaches the end and the whole path is solid.
 struct SunPath: View {
     /// 0...1.
     let progress: Double
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .body) private var height: CGFloat = 30
 
@@ -24,11 +23,8 @@ struct SunPath: View {
                 ZStack {
                     // A halo in the background colour, so the path doesn't run through the bead.
                     Circle().fill(Palette.background).padding(-3)
-                    if colorScheme == .dark {
-                        Crescent().fill(Palette.sun)
-                    } else {
-                        Circle().fill(Palette.sun)
-                    }
+                    // Round in both modes: only the colour turns the sun into the moon, as in the mark (09 §4).
+                    Circle().fill(Palette.sun)
                 }
                 .frame(width: bead, height: bead)
                 .position(arc.point(at: progress, in: CGRect(origin: .zero, size: geometry.size)))
@@ -70,18 +66,5 @@ private struct Arc: Shape {
             x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
             y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y
         )
-    }
-}
-
-/// The moon glyph's crescent (09 §4, `brand/icons/glyphs/moon.svg`): a disc with a smaller one taken out
-/// toward the upper right.
-private struct Crescent: Shape {
-    func path(in rect: CGRect) -> Path {
-        let r = min(rect.width, rect.height) / 2
-        let disc = Path(ellipseIn: CGRect(x: rect.midX - r, y: rect.midY - r, width: 2 * r, height: 2 * r))
-        let cut = 0.83 * r
-        let center = CGPoint(x: rect.midX + 0.55 * r, y: rect.midY - 0.55 * r)
-        let bite = Path(ellipseIn: CGRect(x: center.x - cut, y: center.y - cut, width: 2 * cut, height: 2 * cut))
-        return disc.subtracting(bite)
     }
 }

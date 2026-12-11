@@ -4,7 +4,7 @@ import Testing
 
 /// In-memory stand-ins for the repositories and the date provider, so TodayModel runs without a database.
 /// Every change re-emits Today's inputs, as the PowerSync watch does.
-final class FakeStore: HomeRepository, TaskRepository, ActionRepository, LogicalDateProvider, @unchecked Sendable {
+final class FakeStore: HomeRepository, ProfileRepository, TaskRepository, ActionRepository, LogicalDateProvider, @unchecked Sendable {
     static let me: ProfileID = "bob"
     static let home: HouseholdID = "home"
     static let morning: SlotID = "morning"
@@ -21,6 +21,13 @@ final class FakeStore: HomeRepository, TaskRepository, ActionRepository, Logical
     private var date: LogicalDate
     private var inputWatchers: [UUID: AsyncThrowingStream<TodayInputs, Error>.Continuation] = [:]
     private var dateWatchers: [UUID: AsyncThrowingStream<LogicalDate, Error>.Continuation] = [:]
+    private var listWatchers: [UUID: AsyncThrowingStream<[TaskRecord], Error>.Continuation] = [:]
+    private var recordWatchers: [UUID: (TaskID, AsyncThrowingStream<TaskRecord?, Error>.Continuation)] = [:]
+    private var slotList = FakeStore.slots
+    private var dayStart = Profile.defaultDayStartMinutes
+    private var slotWatchers: [UUID: AsyncThrowingStream<[Slot], Error>.Continuation] = [:]
+    private var profileWatchers: [UUID: AsyncThrowingStream<Profile?, Error>.Continuation] = [:]
+    private var slotWrites: [String] = []
     private var recorded: [ActionDraft] = []
     private var revokedIDs: [ActionID] = []
     private var nextID = 0
@@ -34,6 +41,10 @@ final class FakeStore: HomeRepository, TaskRepository, ActionRepository, Logical
     }
 
     var drafts: [ActionDraft] { lock.withLock { recorded } }
+    /// The slot writes, in order: "add Name", "rename id Name", "reorder id,id", "archive id".
+    var slotLog: [String] { lock.withLock { slotWrites } }
+    var currentSlots: [Slot] { lock.withLock { slotList } }
+    var dayStartMinutes: Int { lock.withLock { dayStart } }
     var revoked: [ActionID] { lock.withLock { revokedIDs } }
 
     /// Moves the logical date on, as the day start passing does.
@@ -46,28 +57,116 @@ final class FakeStore: HomeRepository, TaskRepository, ActionRepository, Logical
     }
 
     private func changed() {
-        let (watchers, inputs) = lock.withLock { (Array(inputWatchers.values), currentInputs()) }
+        let (watchers, inputs, lists, list, records) = lock.withLock {
+            (Array(inputWatchers.values), currentInputs(), Array(listWatchers.values), currentList(),
+             recordWatchers.values.map { id, continuation in (continuation, self.records.first { $0.task.id == id }) })
+        }
         watchers.forEach { $0.yield(inputs) }
+        lists.forEach { $0.yield(list) }
+        records.forEach { continuation, record in continuation.yield(record) }
+    }
+
+    /// Sorted by title, with only unrevoked completions and skips, as the list query has them.
+    private func currentList() -> [TaskRecord] {
+        records.sorted { $0.task.title < $1.task.title }.map { record in
+            TaskRecord(task: record.task, versions: record.versions, actions: record.actions.filter { !$0.isRevoked && $0.kind.isResolving })
+        }
     }
 
     private func currentInputs() -> TodayInputs {
-        TodayInputs(tasks: records, slots: Self.slots, openMembers: [Self.me])
+        TodayInputs(tasks: records, slots: slotList, openMembers: [Self.me])
     }
 
     // MARK: HomeRepository
 
     func bootstrap() async throws -> Home {
-        Home(profile: Profile(id: Self.me, displayName: "Bob"), household: Household(id: Self.home, name: "Home"))
+        Home(profile: currentProfile(), household: Household(id: Self.home, name: "Home"))
+    }
+
+    private func currentProfile() -> Profile {
+        Profile(id: Self.me, displayName: "Bob", dayStartMinutes: lock.withLock { dayStart })
     }
 
     func observeSlots(household: HouseholdID) -> AsyncThrowingStream<[Slot], Error> {
-        AsyncThrowingStream { $0.yield(Self.slots) }
+        AsyncThrowingStream { continuation in
+            let id = UUID()
+            let slots = lock.withLock {
+                slotWatchers[id] = continuation
+                return slotList
+            }
+            continuation.yield(slots)
+            continuation.onTermination = { [weak self] _ in self?.lock.withLock { _ = self?.slotWatchers.removeValue(forKey: id) } }
+        }
     }
 
-    func addSlot(named name: String, household: HouseholdID) async throws -> SlotID { "new" }
-    func renameSlot(_ id: SlotID, to name: String) async throws {}
-    func reorderSlots(_ ids: [SlotID], household: HouseholdID) async throws {}
-    func archiveSlot(_ id: SlotID) async throws {}
+    /// Applies a slot write, logs it, and re-emits the slots and Today's inputs.
+    private func changeSlots(_ entry: String, _ change: (inout [Slot]) throws -> Void) throws {
+        let (watchers, slots) = try lock.withLock {
+            if failsWrites { throw WriteFailed() }
+            try change(&slotList)
+            slotList.sort { ($0.sortOrder, $0.id) < ($1.sortOrder, $1.id) }
+            slotWrites.append(entry)
+            return (Array(slotWatchers.values), slotList)
+        }
+        watchers.forEach { $0.yield(slots) }
+        changed()
+    }
+
+    func addSlot(named name: String, household: HouseholdID) async throws -> SlotID {
+        let id = SlotID(rawValue: "slot-\(UUID().uuidString.prefix(4))")
+        try changeSlots("add \(name)") { slots in
+            let active = slots.filter { !$0.isArchived && !$0.isAnytime }
+            slots.append(Slot(id: id, householdId: Self.home, name: name, sortOrder: active.count))
+            for index in slots.indices where slots[index].isAnytime { slots[index].sortOrder = active.count + 1 }
+        }
+        return id
+    }
+
+    func renameSlot(_ id: SlotID, to name: String) async throws {
+        try changeSlots("rename \(id) \(name)") { slots in
+            for index in slots.indices where slots[index].id == id { slots[index].name = name }
+        }
+    }
+
+    func reorderSlots(_ ids: [SlotID], household: HouseholdID) async throws {
+        try changeSlots("reorder \(ids.map(\.rawValue).joined(separator: ","))") { slots in
+            for index in slots.indices {
+                if let order = ids.firstIndex(of: slots[index].id) { slots[index].sortOrder = order }
+                if slots[index].isAnytime { slots[index].sortOrder = ids.count }
+            }
+        }
+    }
+
+    func archiveSlot(_ id: SlotID) async throws {
+        try changeSlots("archive \(id)") { slots in
+            for index in slots.indices where slots[index].id == id {
+                if slots[index].isAnytime { throw RepositoryError.anytimeSlotIsPermanent }
+                slots[index].isArchived = true
+            }
+        }
+    }
+
+    // MARK: ProfileRepository
+
+    func observeProfile(_ id: ProfileID) -> AsyncThrowingStream<Profile?, Error> {
+        AsyncThrowingStream { continuation in
+            let watcher = UUID()
+            lock.withLock { profileWatchers[watcher] = continuation }
+            continuation.yield(currentProfile())
+            continuation.onTermination = { [weak self] _ in self?.lock.withLock { _ = self?.profileWatchers.removeValue(forKey: watcher) } }
+        }
+    }
+
+    func setDayStart(_ minutes: Int, for profile: ProfileID) async throws {
+        let watchers = try lock.withLock {
+            if failsWrites { throw WriteFailed() }
+            guard (0..<1440).contains(minutes) else { throw RepositoryError.invalidDayStart }
+            dayStart = minutes
+            return Array(profileWatchers.values)
+        }
+        let profile = currentProfile()
+        watchers.forEach { $0.yield(profile) }
+    }
 
     // MARK: TaskRepository
 
@@ -89,6 +188,30 @@ final class FakeStore: HomeRepository, TaskRepository, ActionRepository, Logical
 
     func record(of id: TaskID) async throws -> TaskRecord? {
         lock.withLock { records.first { $0.task.id == id } }
+    }
+
+    func observeTaskRecords(viewer: ProfileID, household: HouseholdID) -> AsyncThrowingStream<[TaskRecord], Error> {
+        AsyncThrowingStream { continuation in
+            let id = UUID()
+            let list = lock.withLock {
+                listWatchers[id] = continuation
+                return currentList()
+            }
+            continuation.yield(list)
+            continuation.onTermination = { [weak self] _ in self?.lock.withLock { _ = self?.listWatchers.removeValue(forKey: id) } }
+        }
+    }
+
+    func observeRecord(of task: TaskID) -> AsyncThrowingStream<TaskRecord?, Error> {
+        AsyncThrowingStream { continuation in
+            let id = UUID()
+            let record = lock.withLock {
+                recordWatchers[id] = (task, continuation)
+                return records.first { $0.task.id == task }
+            }
+            continuation.yield(record)
+            continuation.onTermination = { [weak self] _ in self?.lock.withLock { _ = self?.recordWatchers.removeValue(forKey: id) } }
+        }
     }
 
     private var createdTasks: [(TaskDraft, RuleDraft)] = []

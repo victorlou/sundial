@@ -36,7 +36,7 @@ Signing is per developer and never committed.
 4. Run `xcodegen generate` again, choose your device, and run **Sundial (Dev)** or **Sundial (Prod)**. The two variants install side by side ([06 §1](06-environments-and-release.md#1-environments)).
 5. The first time, turn on Developer Mode on the device, and after the first install trust your developer certificate (Settings → General → VPN & Device Management).
 
-A free Personal Team works for this, with limits: installed apps expire after 7 days, and a device can hold 3 of your apps at a time.
+A free Personal Team works for this, with limits: installed apps expire after 7 days, and a device can hold 3 of your apps at a time. To keep using a build past 7 days, run it from Xcode again, before or after it expires. Installing over the app keeps its data; only deleting the app removes it.
 
 ## 3. Conventions
 

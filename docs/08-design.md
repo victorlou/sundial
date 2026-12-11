@@ -1,6 +1,6 @@
 # 08 — Design
 
-**Status:** Draft (2026-12-04). Today and the task editor are built (2026-12-06). The choices that had real alternatives are in [ADR-015](02-decisions/ADR-015-visual-language.md). The palette (V-1) and the warning look (V-2) are still proposed and open to change. The logo, the brand palette, and type are in [09-brand](09-brand.md).
+**Status:** Draft (2026-12-04). Today and the task editor are built (2026-12-06), and Tasks (history) and Settings too (2026-12-11). The choices that had real alternatives are in [ADR-015](02-decisions/ADR-015-visual-language.md). The palette (V-1) and the warning look (V-2) are still proposed and open to change. The logo, the brand palette, and type are in [09-brand](09-brand.md).
 **Scope:** the P1 screens ([05](05-roadmap.md#p1--solo-mvp-l)): Today, the task editor, Tasks (history), and Settings. Later phases get constraints only ([§10](#10-later-phases-constraints-only)).
 
 Behaviour (what's due, warning levels, order, streaks) is defined in [03-domain-model](03-domain-model.md). This file sets the rules and the state language every screen follows. Layout, sizes, spacing, timings, and exact SF Symbols are decided while building, and the code is their one place.
@@ -14,7 +14,7 @@ Behaviour (what's due, warning levels, order, streaks) is defined in [03-domain-
 - **Never colour alone** (WCAG 1.4.1). Every state also has a word or a shape, and VoiceOver reads the same words (NFR-07).
 - **Plain and kind copy.** State the facts, with no guilt: "2 days late", "Skipped", "Back Sat", "Nothing due today." No exclamation marks, and no jokes in warnings.
 - **Dynamic Type everywhere.** No fixed row heights. At accessibility sizes, trailing tags wrap under the title.
-- Follows the system light/dark setting. No in-app switch.
+- Follows the system light/dark setting by default. Settings can pick Light or Dark instead, for that device only (FR-63, §7).
 
 ## 2. Colour and type
 
@@ -62,7 +62,7 @@ The tick circle at the start of the row carries the state, and a trailing tag sa
 
 ## 4. Today
 
-The app will have three tabs: **Today**, **Tasks**, and **Settings**. The tab bar arrives with the second tab, so Today is the whole app until then. **+** on Today and Tasks opens the editor (§5).
+The app has three tabs: **Today**, **Tasks**, and **Settings**. **+** on Today and Tasks opens the editor (§5).
 
 - **Header:** the weekday as the large title, the date, and the sun's path under them.
 - **The sun's path:**
@@ -70,7 +70,7 @@ The app will have three tabs: **Today**, **Tasks**, and **Settings**. The tab ba
   - No count is shown. Tapping the path shows it briefly after the date (" · 4 of 9"), and VoiceOver always reads "4 of 9 done".
   - The travelled part is in `accent`, which carries the meaning. The sun only marks the position.
   - When everything is resolved, the sun reaches the end (sunset) and the path is solid.
-  - The sun is apricot. In dark mode, a crescent moon in Haze replaces it ([09 §2](09-brand.md#2-colour)).
+  - The sun is apricot. In dark mode it becomes a full moon in Haze: the same round bead, with only the colour changed, as in the mark and the dark app icon ([09 §2](09-brand.md#2-colour), [§4](09-brand.md#4-mark-and-app-icon)).
   - It stays shallow, so it doesn't push the first slot far down.
 - **Slots** are list sections in slot order, Anytime last ([03 §6](03-domain-model.md#6-today-as-a-function)). Each header shows how many are left, or "Done". A slot with nothing today is hidden. Tapping a header collapses the slot until the next day.
 - **Rows:** the circle, the optional icon (§5), the title, and the tag. Tapping a row opens the task's detail (§6).
@@ -102,13 +102,17 @@ The app will have three tabs: **Today**, **Tasks**, and **Settings**. The tab ba
 The Tasks tab is both the task list and History (FR-20, FR-21).
 
 - **List:** each task shows its schedule and its stat, if [03 §5.9](03-domain-model.md#59-streaks-and-averages-fr-21) gives it one (a streak or an average interval). Archived tasks are in a collapsed section at the end.
-- **Detail:** the stat, then a grid of the last 16 weeks with one column per week and Sun–Sat rows (DM-23). Done is `accent`, "some slots" is half-filled (DM-13), skipped is an outline, and missed is a slash in `missed`. Below it, **Recent** lists the latest actions, newest first, including snoozes and undone ones (FR-20).
-- **Backfill:** a cell inside the backfill window (DM-07) offers Done, Skip, or Undo.
+- **Detail:** the title, the schedule, the stat, then a grid of the last 16 weeks with one column per week and Sun–Sat rows (DM-23). Done is `accent`, "some slots" is half-filled (DM-13), skipped is an outline, and missed is a slash in `missed`. What each day reads as is in [03 §5.11](03-domain-model.md#511-history-and-backfill-fr-20-fr-21); every other day is a plain cell. Below it, **Recent** lists the latest actions, newest first, including snoozes and undone ones (FR-20).
+- **Backfill:** a cell that can be backfilled ([03 §5.11](03-domain-model.md#511-history-and-backfill-fr-20-fr-21)) opens a menu with Done and Skip, or Undo. With several slots, the menu has a section per slot.
 - **VoiceOver:** each day in the backfill window is its own element ("Tue Oct 27, done"). Older weeks read as one summary each ("Week of Oct 4, 6 of 7 done").
 
 ## 7. Settings
 
-A standard grouped list: slots (FR-02), the day boundary (FR-19, explained in one line), and the version and build for TestFlight reports.
+A standard grouped list: slots (FR-02), the appearance (FR-63), the day boundary (FR-19, explained in one line), and the version and build for TestFlight reports.
+
+- **Slots:** tap a slot to rename it. Drag to reorder, or use Edit. Removing one asks first, then archives it: its tasks show under Anytime with their history ([03 §5.2](03-domain-model.md#52-which-lanes-exist-on-date-d), DM-19). Anytime can be renamed, but it stays last and can't be removed ([03 §2.5](03-domain-model.md#25-slot)). New slots go after the others, before Anytime.
+- **Appearance:** System, Light, or Dark, with System the default (FR-63). It's kept on the device, not on the profile, so each device can differ and it never syncs.
+- **Day start:** a picker of whole hours. A day start set some other way, not on the hour, is kept and shown as its own choice.
 
 ## 8. Motion and haptics
 

@@ -7,6 +7,7 @@ public struct TodayView: View {
     @State private var customSnooze: TodayItem?
     @State private var showsSnoozed = false
     @State private var editor: TaskEditorModel?
+    @State private var path: [TaskID] = []
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init(model: TodayModel) {
@@ -14,12 +15,15 @@ public struct TodayView: View {
     }
 
     public var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             list
                 .toolbar {
                     ToolbarItem(placement: .primaryAction) {
                         Button(L("Add a task"), systemImage: "plus") { editor = model.editor(.new) }
                     }
+                }
+                .navigationDestination(for: TaskID.self) { id in
+                    TaskDetailView(model: model.detail(id))
                 }
         }
         .tint(Palette.accent)
@@ -141,7 +145,8 @@ public struct TodayView: View {
                 case .custom: customSnooze = item
                 }
             },
-            onEdit: { editor = model.editor(.edit(item.task.id)) }
+            onEdit: { editor = model.editor(.edit(item.task.id)) },
+            onOpen: { path.append(item.task.id) }
         )
         .listRowBackground(Palette.surface)
     }
