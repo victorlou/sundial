@@ -1,6 +1,6 @@
 # 03 — Domain model
 
-**Status:** Accepted (2026-09-29). Decisions DM-01 to DM-28 are in [§9](#9-decisions).
+**Status:** Accepted (2026-09-29). Decisions DM-01 to DM-32 are in [§9](#9-decisions).
 
 **Builds on:** [01-requirements](01-requirements.md), ADR-003 to ADR-007, ADR-010, ADR-011, and ADR-013.
 
@@ -351,6 +351,26 @@ A **remap version** is a rule version that moves a task's lanes to other slots, 
 - **Moves in the editor (DM-28):** when an edit replaces exactly one of a task's slots with another and keeps the rest, it's a move. The editor writes a remap version that maps the old slot to the new one, for every kind of task, so a streak, a backlog, a floating clock, and a done to-do all follow it. Any other slot change, such as adding or removing a slot or changing several at once, starts or ends lanes (E3).
 - The editor compares the new slots with the slots in effect before today's edits. A second edit on the same day rewrites the same version (C5), so two moves on one day make one map, and moving back to the first slot leaves none.
 
+### 5.11 History and backfill (FR-20, FR-21)
+How each day of a task reads in history, per assignee, and what a backfill on a day acts on. Design §6 draws it.
+
+**A fixed day** groups the task's slots, like a streak (DM-13). Each slot follows the miss policy of the version in effect on that day (DM-29):
+
+| The day's due slots | Reads as |
+|---|---|
+| All resolved, at least one done | done |
+| Some done, others not resolved | some slots |
+| All skipped | skipped |
+| None done, at least one missed (`markMissed`, in the past) | missed |
+| Anything else | nothing |
+
+*Nothing* covers a day that isn't due, a day after today, today while it's open, a `vanish` day, a `carryOver` day still in the backlog, and one cleared by a later tick. A tick shows on the occurrence it targets: on a `carryOver` lane, the latest due date it resolved (§5.4).
+
+- **A floating day** shows the completions and skips acted on it: done if any completion, else skipped. It's never missed, because a floating lane has no due dates (DM-30).
+- **Backfill** acts on days in the window (DM-07): for a fixed task, only its due days; for a floating task, any day (DM-32). Done or Skip targets that day's occurrence, with `occurrenceDate = actedOn =` the day, on floating lanes too (DM-30). Undo revokes every resolving action behind the day's state, both ticks if two were recorded (C1). A day with several slots offers each slot's actions separately (DM-31).
+- **The stat** comes from today's version: a streak for a fixed `markMissed` task, the average interval for a floating task (§5.9), and none for any other.
+- **Recent** lists the latest actions, snoozes and undone ones included, newest `actedOn` first, and on the same day the one made later first (FR-20).
+
 ---
 
 ## 6. Today, as a function
@@ -465,7 +485,7 @@ Under ADR-001/007, every device writes locally first. PowerSync uploads the queu
 
 ## 9. Decisions
 
-All accepted. DM-01 was accepted through HH-03 (ADR-010). DM-19 to DM-22 come from the board review of 2026-10-01. DM-23 to DM-25 were settled while building the P1 engine, and DM-26 with the P1 design (ADR-015), all on 2026-10-31. DM-27 was settled while building the P1 repositories, on 2026-12-05. DM-28 was settled while building the P1 task editor, on 2026-12-06.
+All accepted. DM-01 was accepted through HH-03 (ADR-010). DM-19 to DM-22 come from the board review of 2026-10-01. DM-23 to DM-25 were settled while building the P1 engine, and DM-26 with the P1 design (ADR-015), all on 2026-10-31. DM-27 was settled while building the P1 repositories, on 2026-12-05. DM-28 was settled while building the P1 task editor, on 2026-12-06. DM-29 to DM-32 were settled while building P1 history, on 2026-12-11.
 
 | # | Decision |
 |---|---|
@@ -497,6 +517,10 @@ All accepted. DM-01 was accepted through HH-03 (ADR-010). DM-19 to DM-22 come fr
 | DM-26 | Within a slot, Today lists open items by warning level, most severe first, then resolved items, each group by task title |
 | DM-27 | A rule version stores its `pattern` as one JSON value, and its assignment as `assignment_kind` plus `profile_ids`. An update uploads only the changed columns and merges them one by one (C5), so a pattern split across columns could end up half one device's and half the other's. |
 | DM-28 | When an edit replaces exactly one of a task's slots with another and keeps the rest, the task editor writes a remap version, for every kind of task, so the lane and its history follow the move. Any other slot change starts or ends lanes (E3). |
+| DM-29 | In history, a fixed day shows only done, some slots, skipped, or missed (§5.11). Every other state reads as nothing, and a tick shows on the occurrence it targets. |
+| DM-30 | A floating task's history shows completions and skips on the day they were acted on, and never a miss. A backfill on a floating task targets the day itself. |
+| DM-31 | A backfill on a day with several slots offers each slot's actions separately |
+| DM-32 | A fixed task can be backfilled only on its due days in the window, and a floating task on any day in the window |
 
 **Why scope isn't a single `scopeId` column (DM-15):**
 - A column that points to one of two tables can't have a real foreign key in Postgres, so the database couldn't guarantee it points at a valid row.

@@ -15,6 +15,9 @@ public struct RecurrenceEngine: Sendable {
     let remaps: [RuleVersion]
     /// Unrevoked actions by lane.
     let actionsByLane: [Lane: [OccurrenceAction]]
+    /// What the lane's unrevoked complete and skip actions say about each occurrence they target. A completion
+    /// wins over a skip. Built once, so streaks and history read a date without scanning the lane's actions.
+    let resolutionByOccurrence: [Lane: [LogicalDate: Resolution]]
 
     public init(record: TaskRecord, today: LogicalDate, openMembers: Set<ProfileID>? = nil) {
         self.record = record
@@ -59,6 +62,20 @@ public struct RecurrenceEngine: Sendable {
             actionsByLane[lane, default: []].append(action)
         }
         self.actionsByLane = actionsByLane
+
+        var resolutionByOccurrence: [Lane: [LogicalDate: Resolution]] = [:]
+        for (lane, actions) in actionsByLane {
+            var byDate: [LogicalDate: Resolution] = [:]
+            for action in actions where action.kind.isResolving {
+                if action.kind == .complete {
+                    byDate[action.occurrenceDate] = .done
+                } else if byDate[action.occurrenceDate] == nil {
+                    byDate[action.occurrenceDate] = .skipped
+                }
+            }
+            if !byDate.isEmpty { resolutionByOccurrence[lane] = byDate }
+        }
+        self.resolutionByOccurrence = resolutionByOccurrence
     }
 
     /// Carries a slot across the remaps after `date` (all of them if nil), in order (§5.10).
@@ -184,9 +201,7 @@ public struct RecurrenceEngine: Sendable {
 
     /// done or skipped if an action targets exactly this occurrence. A completion wins over a skip.
     func exactResolution(_ lane: Lane, _ date: LogicalDate) -> Resolution? {
-        let actions = resolving(lane).filter { $0.occurrenceDate == date }
-        if actions.contains(where: { $0.kind == .complete }) { return .done }
-        return actions.isEmpty ? nil : .skipped
+        resolutionByOccurrence[lane]?[date]
     }
 
     func latestResolvedOccurrence(_ lane: Lane) -> LogicalDate? {

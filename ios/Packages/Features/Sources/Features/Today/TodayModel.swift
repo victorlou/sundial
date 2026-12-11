@@ -41,7 +41,7 @@ public final class TodayModel {
 
     let home: any HomeRepository
     let tasks: any TaskRepository
-    private let actions: any ActionRepository
+    let actions: any ActionRepository
     let dates: any LogicalDateProvider
     /// How long an item stays put after it's ticked or skipped, so the tick is seen and can be undone (design §3).
     private let holdDuration: Duration

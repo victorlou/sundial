@@ -1,8 +1,17 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ · %@": {
+      "comment": "Two parts joined: a schedule and its slots, or a day and a slot."
+    },
     "%@ · %lld of %lld": {
       "comment": "The date with how many of Today's items are done, shown briefly after tapping the sun's path."
+    },
+    "%@, %@": {
+      "comment": "VoiceOver: a recent action and its day."
+    },
+    "%@, %@, undone": {
+      "comment": "VoiceOver: a recent action that was undone, and its day."
     },
     "%@, %lld days late, mild": {
       "comment": "VoiceOver: task title, days late, warning level.",
@@ -104,10 +113,19 @@
       }
     },
     "%@, done": {},
+    "%@, missed": {
+      "comment": "VoiceOver: a day in the history grid."
+    },
     "%@, not done": {},
+    "%@, nothing recorded": {
+      "comment": "VoiceOver: a day in the history grid with nothing to show."
+    },
     "%@, skipped": {},
     "%@, snoozed, back %@": {
       "comment": "VoiceOver: task title, then a weekday (Saturday) or a date (October 12)."
+    },
+    "%@, some slots done": {
+      "comment": "VoiceOver: a day in the history grid where only some of the task’s slots were done."
     },
     "%lld days": {
       "comment": "A snooze length.",
@@ -125,6 +143,29 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days after it’s done": {
+      "comment": "An Every so often task’s schedule.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day after it’s done"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days after it’s done"
                 }
               }
             }
@@ -155,13 +196,62 @@
         }
       }
     },
+    "%lld in a row": {
+      "comment": "A habit’s streak: how many due days in a row were done."
+    },
     "%lld left": {
       "comment": "A slot header: how many items are still open."
+    },
+    "%lld months after it’s done": {
+      "comment": "An Every so often task’s schedule.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld month after it’s done"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld months after it’s done"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "%lld of %lld done": {
       "comment": "VoiceOver, for the sun's path."
     },
     "%lld snoozed": {},
+    "%lld weeks after it’s done": {
+      "comment": "An Every so often task’s schedule.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld week after it’s done"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld weeks after it’s done"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "1 week": {},
     "Add a task": {
       "comment": "The + button on Today, and the button in its empty state."
@@ -176,6 +266,12 @@
     },
     "Archive %@?": {
       "comment": "Editor: the archive confirmation’s title, with the task’s title."
+    },
+    "Archived": {
+      "comment": "A task’s detail: the task is archived."
+    },
+    "Archived (%lld)": {
+      "comment": "The Tasks list: the collapsed section of archived tasks, with how many there are."
     },
     "Back %@": {
       "comment": "When a snoozed item comes back: a short weekday (Sat) or a short date (Oct 12)."
@@ -195,6 +291,12 @@
       "comment": "Editor: archiving failed."
     },
     "Couldn’t load Today.": {},
+    "Couldn’t load this task.": {
+      "comment": "A task’s detail: loading failed."
+    },
+    "Couldn’t load your tasks.": {
+      "comment": "The Tasks list: loading failed."
+    },
     "Couldn’t open the task.": {
       "comment": "Editor: loading failed."
     },
@@ -221,6 +323,9 @@
     "Done": {
       "comment": "A slot header when nothing is left in it, and the action that ticks an item."
     },
+    "Done, Skip, or Undo for this day": {
+      "comment": "VoiceOver hint on a day in the backfill window."
+    },
     "Due": {
       "comment": "Editor: a to-do’s due date."
     },
@@ -232,6 +337,9 @@
     },
     "Edit task": {
       "comment": "Editor title when editing a task."
+    },
+    "Every %@ days on average": {
+      "comment": "A floating task’s stat: the average days between completions, a decimal number (7.3)."
     },
     "Every %lld days": {
       "comment": "Editor: the repeat stepper.",
@@ -279,6 +387,39 @@
         }
       }
     },
+    "Every %lld months on %@": {
+      "comment": "A task’s schedule: how often, and which day (day 15, the first Saturday).",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@months@ on %2$@"
+          },
+          "substitutions": {
+            "months": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Every month"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Every %arg months"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Every %lld weeks": {
       "comment": "Editor: the repeat stepper.",
       "localizations": {
@@ -302,6 +443,42 @@
         }
       }
     },
+    "Every %lld weeks on %@": {
+      "comment": "A task’s schedule: how often, and its weekdays (Mon, Thu).",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@weeks@ on %2$@"
+          },
+          "substitutions": {
+            "weeks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Every week"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Every %arg weeks"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Every day on average": {
+      "comment": "A floating task’s stat: the average time between completions is one day."
+    },
     "Every so often": {
       "comment": "A kind of task: floating, comes back after it is done."
     },
@@ -322,6 +499,9 @@
       "comment": "A kind of task: missed days count."
     },
     "Hides this slot’s items until tomorrow": {},
+    "History": {
+      "comment": "Opens a task’s history from a row on Today."
+    },
     "Icon": {
       "comment": "Editor: the task’s optional icon."
     },
@@ -337,6 +517,9 @@
     "Last": {
       "comment": "Editor: the last weekday of the month."
     },
+    "Last 16 weeks": {
+      "comment": "A task’s detail: the header of the history grid."
+    },
     "Let it go": {
       "comment": "If missed: the item goes away without counting."
     },
@@ -349,11 +532,17 @@
     "Nice to do": {
       "comment": "A kind of task: lets it go if missed."
     },
+    "No streak yet": {
+      "comment": "A habit’s stat before it has a streak."
+    },
     "None": {
       "comment": "Editor: no icon."
     },
     "Notes": {
       "comment": "Editor: optional notes."
+    },
+    "Nothing done yet.": {
+      "comment": "A task’s detail: Recent, before anything is done, skipped, or snoozed."
     },
     "Nothing due today.": {},
     "Nothing here yet.": {},
@@ -365,6 +554,12 @@
     },
     "On a schedule. If missed, it waits for you.": {
       "comment": "Explains the Routine chore kind."
+    },
+    "Once": {
+      "comment": "A to-do’s schedule, with no due date."
+    },
+    "Once, %@": {
+      "comment": "A to-do’s schedule, with its due date (Oct 12)."
     },
     "Once. It waits until it’s done.": {
       "comment": "Explains the To-do kind."
@@ -383,6 +578,9 @@
     },
     "Pick today or a later date.": {
       "comment": "Editor: under Repeat when a to-do is due in the past."
+    },
+    "Recent": {
+      "comment": "A task’s detail: the latest actions, newest first."
     },
     "Repeat": {
       "comment": "Editor: how often a task comes back."
@@ -434,6 +632,9 @@
     },
     "Snooze for…": {},
     "Snooze until tomorrow": {},
+    "Snoozed until %@": {
+      "comment": "Recent: a snooze, with a short weekday (Sat) or a short date (Oct 12)."
+    },
     "Something you mean to keep up. Missed days count.": {
       "comment": "Explains the Habit kind."
     },
@@ -442,6 +643,9 @@
     },
     "Starts sets which days it lands on.": {
       "comment": "Editor footer under Repeat."
+    },
+    "Tasks": {
+      "comment": "The Tasks tab, and the title of its list."
     },
     "Third": {
       "comment": "Editor: the third weekday of the month."
@@ -458,9 +662,21 @@
     "To-do": {
       "comment": "A kind of task: once."
     },
+    "Today": {
+      "comment": "The Today tab."
+    },
     "Tomorrow": {},
     "Undo": {},
+    "Undone": {
+      "comment": "Recent: an action that was undone."
+    },
     "Unsnooze": {},
+    "Week of %@, %lld of %lld done": {
+      "comment": "VoiceOver: an older week in the history grid: days done, of the days with a mark."
+    },
+    "Week of %@, nothing recorded": {
+      "comment": "VoiceOver: an older week in the history grid, with its first day."
+    },
     "Weekday": {
       "comment": "Editor: a monthly task lands on the nth weekday; and the weekday picker."
     },
@@ -478,6 +694,24 @@
     },
     "Your own mix of repeat and If missed.": {
       "comment": "Explains Custom."
+    },
+    "day %lld": {
+      "comment": "A monthly task’s day: a day of the month (on day 15)."
+    },
+    "the first %@": {
+      "comment": "A monthly task’s day: the first weekday of the month (on the first Saturday)."
+    },
+    "the fourth %@": {
+      "comment": "A monthly task’s day: the fourth weekday of the month (on the fourth Saturday)."
+    },
+    "the last %@": {
+      "comment": "A monthly task’s day: the last weekday of the month (on the last Saturday)."
+    },
+    "the second %@": {
+      "comment": "A monthly task’s day: the second weekday of the month (on the second Saturday)."
+    },
+    "the third %@": {
+      "comment": "A monthly task’s day: the third weekday of the month (on the third Saturday)."
     }
   },
   "version": "1.0"

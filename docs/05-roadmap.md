@@ -70,7 +70,7 @@ The **recurrence engine** is the heart of the app, but it isn't a *technical* un
 2. Repositories (done 2026-12-05)
 3. Today view (done 2026-12-06)
 4. Task editor (done 2026-12-06)
-5. History
+5. History (done 2026-12-11)
 6. Settings: slots and the day start, as design §7 describes
 
 **Exit (the minimum that proves it works):**

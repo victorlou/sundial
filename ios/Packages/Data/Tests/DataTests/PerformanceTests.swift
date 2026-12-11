@@ -35,4 +35,39 @@ import Testing
             #expect(median < Self.limit)
         }
     }
+
+    /// The Tasks list reads each task's whole history and works out every stat (architecture §4.1). It's read only
+    /// while the list is on screen, off the main thread, and each change to the data reads it again. Measured on an
+    /// M-series Mac (2026-12-11) at about 450 ms with the same 75,000 actions: 400 ms for the query, 50 ms for the
+    /// stats. The limit leaves room for a slower CI runner.
+    static let listLimit: Duration = .milliseconds(2000)
+
+    @Test func theTasksListWithFiveYearsOfHistory() async throws {
+        try await Fixture.with { f in
+            var rng = SeededRandom(seed: 2026)
+            let history = RandomHistory(me: f.me, household: f.home.household.id, slots: f.slots.map(\.id), start: Week.mon - 5 * 365)
+            try await f.store.insert(try history.tasks(count: 60, actions: 1100...1400, span: 5 * 365, using: &rng))
+
+            let clock = ContinuousClock()
+            var reads: [Duration] = []
+            var stats: [Duration] = []
+            for _ in 0..<3 {
+                var records: [TaskRecord] = []
+                reads.append(try await clock.measure {
+                    records = try await f.store.db.readTransaction { tx in
+                        try TaskListQuery.read(tx, viewer: f.me, household: f.home.household.id)
+                    }
+                })
+                stats.append(clock.measure {
+                    for record in records {
+                        _ = RecurrenceEngine(record: record, today: Week.mon).stat(for: .profile(f.me))
+                    }
+                })
+            }
+            let read = reads.sorted()[1]
+            let stat = stats.sorted()[1]
+            print("Tasks list: read median \(read), stats median \(stat), runs \(reads) \(stats)")
+            #expect(read + stat < Self.listLimit)
+        }
+    }
 }

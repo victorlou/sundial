@@ -1,6 +1,6 @@
 # 08 — Design
 
-**Status:** Draft (2026-12-04). Today and the task editor are built (2026-12-06). The choices that had real alternatives are in [ADR-015](02-decisions/ADR-015-visual-language.md). The palette (V-1) and the warning look (V-2) are still proposed and open to change. The logo, the brand palette, and type are in [09-brand](09-brand.md).
+**Status:** Draft (2026-12-04). Today and the task editor are built (2026-12-06), and Tasks (history) too (2026-12-11). The choices that had real alternatives are in [ADR-015](02-decisions/ADR-015-visual-language.md). The palette (V-1) and the warning look (V-2) are still proposed and open to change. The logo, the brand palette, and type are in [09-brand](09-brand.md).
 **Scope:** the P1 screens ([05](05-roadmap.md#p1--solo-mvp-l)): Today, the task editor, Tasks (history), and Settings. Later phases get constraints only ([§10](#10-later-phases-constraints-only)).
 
 Behaviour (what's due, warning levels, order, streaks) is defined in [03-domain-model](03-domain-model.md). This file sets the rules and the state language every screen follows. Layout, sizes, spacing, timings, and exact SF Symbols are decided while building, and the code is their one place.
@@ -62,7 +62,7 @@ The tick circle at the start of the row carries the state, and a trailing tag sa
 
 ## 4. Today
 
-The app will have three tabs: **Today**, **Tasks**, and **Settings**. The tab bar arrives with the second tab, so Today is the whole app until then. **+** on Today and Tasks opens the editor (§5).
+The app has three tabs: **Today**, **Tasks**, and **Settings**, which arrives with P1 step 6. **+** on Today and Tasks opens the editor (§5).
 
 - **Header:** the weekday as the large title, the date, and the sun's path under them.
 - **The sun's path:**
@@ -102,8 +102,8 @@ The app will have three tabs: **Today**, **Tasks**, and **Settings**. The tab ba
 The Tasks tab is both the task list and History (FR-20, FR-21).
 
 - **List:** each task shows its schedule and its stat, if [03 §5.9](03-domain-model.md#59-streaks-and-averages-fr-21) gives it one (a streak or an average interval). Archived tasks are in a collapsed section at the end.
-- **Detail:** the stat, then a grid of the last 16 weeks with one column per week and Sun–Sat rows (DM-23). Done is `accent`, "some slots" is half-filled (DM-13), skipped is an outline, and missed is a slash in `missed`. Below it, **Recent** lists the latest actions, newest first, including snoozes and undone ones (FR-20).
-- **Backfill:** a cell inside the backfill window (DM-07) offers Done, Skip, or Undo.
+- **Detail:** the title, the schedule, the stat, then a grid of the last 16 weeks with one column per week and Sun–Sat rows (DM-23). Done is `accent`, "some slots" is half-filled (DM-13), skipped is an outline, and missed is a slash in `missed`. What each day reads as is in [03 §5.11](03-domain-model.md#511-history-and-backfill-fr-20-fr-21); every other day is a plain cell. Below it, **Recent** lists the latest actions, newest first, including snoozes and undone ones (FR-20).
+- **Backfill:** a cell that can be backfilled ([03 §5.11](03-domain-model.md#511-history-and-backfill-fr-20-fr-21)) opens a menu with Done and Skip, or Undo. With several slots, the menu has a section per slot.
 - **VoiceOver:** each day in the backfill window is its own element ("Tue Oct 27, done"). Older weeks read as one summary each ("Week of Oct 4, 6 of 7 done").
 
 ## 7. Settings

@@ -11,6 +11,8 @@ struct TodayRow: View {
     let onSkip: () -> Void
     let onSnooze: (SnoozeChoice) -> Void
     let onEdit: () -> Void
+    /// Opens the task's detail (design §6): a tap on the row, and *History*.
+    let onOpen: () -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -42,6 +44,9 @@ struct TodayRow: View {
             }
         }
         .padding(.vertical, 4)
+        // The circle keeps its own tap; the rest of the row opens the detail.
+        .contentShape(Rectangle())
+        .onTapGesture(perform: onOpen)
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             if !isResolved {
                 Button(L("Skip"), action: onSkip)
@@ -62,6 +67,7 @@ struct TodayRow: View {
             }
             Divider()
             Button(L("Edit"), systemImage: "pencil", action: onEdit)
+            Button(L("History"), systemImage: "calendar", action: onOpen)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(TodayCopy.accessibilityLabel(for: item, today: today))
@@ -78,6 +84,7 @@ struct TodayRow: View {
                 }
             }
             Button(L("Edit"), action: onEdit)
+            Button(L("History"), action: onOpen)
         }
     }
 }

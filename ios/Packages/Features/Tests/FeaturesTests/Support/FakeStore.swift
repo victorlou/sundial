@@ -21,6 +21,8 @@ final class FakeStore: HomeRepository, TaskRepository, ActionRepository, Logical
     private var date: LogicalDate
     private var inputWatchers: [UUID: AsyncThrowingStream<TodayInputs, Error>.Continuation] = [:]
     private var dateWatchers: [UUID: AsyncThrowingStream<LogicalDate, Error>.Continuation] = [:]
+    private var listWatchers: [UUID: AsyncThrowingStream<[TaskRecord], Error>.Continuation] = [:]
+    private var recordWatchers: [UUID: (TaskID, AsyncThrowingStream<TaskRecord?, Error>.Continuation)] = [:]
     private var recorded: [ActionDraft] = []
     private var revokedIDs: [ActionID] = []
     private var nextID = 0
@@ -46,8 +48,20 @@ final class FakeStore: HomeRepository, TaskRepository, ActionRepository, Logical
     }
 
     private func changed() {
-        let (watchers, inputs) = lock.withLock { (Array(inputWatchers.values), currentInputs()) }
+        let (watchers, inputs, lists, list, records) = lock.withLock {
+            (Array(inputWatchers.values), currentInputs(), Array(listWatchers.values), currentList(),
+             recordWatchers.values.map { id, continuation in (continuation, self.records.first { $0.task.id == id }) })
+        }
         watchers.forEach { $0.yield(inputs) }
+        lists.forEach { $0.yield(list) }
+        records.forEach { continuation, record in continuation.yield(record) }
+    }
+
+    /// Sorted by title, with only unrevoked completions and skips, as the list query has them.
+    private func currentList() -> [TaskRecord] {
+        records.sorted { $0.task.title < $1.task.title }.map { record in
+            TaskRecord(task: record.task, versions: record.versions, actions: record.actions.filter { !$0.isRevoked && $0.kind.isResolving })
+        }
     }
 
     private func currentInputs() -> TodayInputs {
@@ -89,6 +103,30 @@ final class FakeStore: HomeRepository, TaskRepository, ActionRepository, Logical
 
     func record(of id: TaskID) async throws -> TaskRecord? {
         lock.withLock { records.first { $0.task.id == id } }
+    }
+
+    func observeTaskRecords(viewer: ProfileID, household: HouseholdID) -> AsyncThrowingStream<[TaskRecord], Error> {
+        AsyncThrowingStream { continuation in
+            let id = UUID()
+            let list = lock.withLock {
+                listWatchers[id] = continuation
+                return currentList()
+            }
+            continuation.yield(list)
+            continuation.onTermination = { [weak self] _ in self?.lock.withLock { _ = self?.listWatchers.removeValue(forKey: id) } }
+        }
+    }
+
+    func observeRecord(of task: TaskID) -> AsyncThrowingStream<TaskRecord?, Error> {
+        AsyncThrowingStream { continuation in
+            let id = UUID()
+            let record = lock.withLock {
+                recordWatchers[id] = (task, continuation)
+                return records.first { $0.task.id == task }
+            }
+            continuation.yield(record)
+            continuation.onTermination = { [weak self] _ in self?.lock.withLock { _ = self?.recordWatchers.removeValue(forKey: id) } }
+        }
     }
 
     private var createdTasks: [(TaskDraft, RuleDraft)] = []

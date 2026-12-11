@@ -94,8 +94,13 @@ public protocol TaskRepository: Sendable {
     func observeTodayInputs(viewer: ProfileID, household: HouseholdID, date: LogicalDate) -> AsyncThrowingStream<TodayInputs, Error>
     /// The tasks `viewer` can see, archived ones included, sorted by title.
     func observeTasks(viewer: ProfileID, household: HouseholdID) -> AsyncThrowingStream<[TaskDefinition], Error>
-    /// One task with every version and every action, revoked ones included.
+    /// The Tasks list (design §6): the tasks `viewer` can see, archived ones included, sorted by title, each with
+    /// every version and the whole history of its unrevoked completions and skips, which the stats need (§5.9).
+    func observeTaskRecords(viewer: ProfileID, household: HouseholdID) -> AsyncThrowingStream<[TaskRecord], Error>
+    /// One task with every version and every action, revoked ones included, in the order they were made.
     func record(of id: TaskID) async throws -> TaskRecord?
+    /// `record(of:)`, read again whenever the task, its versions, or its actions change. Nil once the task is gone.
+    func observeRecord(of id: TaskID) -> AsyncThrowingStream<TaskRecord?, Error>
     /// Writes the task and its first rule version together. `today` is the writer's logical date.
     @discardableResult
     func createTask(_ task: TaskDraft, firstVersion: RuleDraft, today: LogicalDate) async throws -> TaskID

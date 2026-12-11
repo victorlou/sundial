@@ -33,11 +33,21 @@ public struct LocalTaskRepository: TaskRepository, ActionRepository {
         }
     }
 
+    public func observeTaskRecords(viewer: ProfileID, household: HouseholdID) -> AsyncThrowingStream<[TaskRecord], Error> {
+        db.observe(tables: ["tasks", "rule_versions", "occurrence_actions"]) { tx in
+            try TaskListQuery.read(tx, viewer: viewer, household: household)
+        }
+    }
+
     public func record(of id: TaskID) async throws -> TaskRecord? {
         try await db.readTransaction { tx in try Self.fullRecord(tx, id) }
     }
 
-    /// Every version and every action of one task, revoked ones included.
+    public func observeRecord(of id: TaskID) -> AsyncThrowingStream<TaskRecord?, Error> {
+        db.observe(tables: ["tasks", "rule_versions", "occurrence_actions"]) { tx in try Self.fullRecord(tx, id) }
+    }
+
+    /// Every version and every action of one task, revoked ones included, in the order they were made.
     static func fullRecord(_ tx: any ConnectionContext, _ id: TaskID) throws -> TaskRecord? {
         guard let task = try tx.getOptional(
             sql: "SELECT \(Rows.taskColumns) FROM tasks WHERE id = ? AND deleted_at IS NULL", parameters: [id.rawValue], mapper: Rows.task
@@ -47,7 +57,7 @@ public struct LocalTaskRepository: TaskRepository, ActionRepository {
             parameters: [id.rawValue], mapper: Rows.versionRow
         )
         let actions = try tx.getAll(
-            sql: "SELECT \(Rows.actionColumns) FROM occurrence_actions WHERE task_id = ? AND deleted_at IS NULL",
+            sql: "SELECT \(Rows.actionColumns) FROM occurrence_actions WHERE task_id = ? AND deleted_at IS NULL ORDER BY occurred_at, id",
             parameters: [id.rawValue], mapper: Rows.action
         ).readable()
         return Rows.records(tasks: [task], versions: versions, actions: actions).first
@@ -220,6 +230,32 @@ public struct LocalTaskRepository: TaskRepository, ActionRepository {
                 parameters: [now, profile.rawValue, id.rawValue]
             )
         }
+    }
+}
+
+/// The Tasks list query (architecture §4.1): every task the viewer can see, archived ones included, sorted by
+/// title, with all their versions and **the whole history** of their unrevoked completions and skips. A streak
+/// can reach back to the task's first day (§5.9), so unlike Today it can't be windowed. Snoozes and undone actions
+/// are left out, because no stat reads them. The list only reads while it's on screen.
+enum TaskListQuery {
+    static func read(_ tx: any ConnectionContext, viewer: ProfileID, household: HouseholdID) throws -> [TaskRecord] {
+        let visible = "SELECT id FROM tasks WHERE deleted_at IS NULL AND (owner_profile_id = ?1 OR household_id = ?2)"
+        let ids = [viewer.rawValue, household.rawValue]
+        let tasks = try tx.getAll(
+            sql: "SELECT \(Rows.taskColumns) FROM tasks WHERE id IN (\(visible)) ORDER BY title, id", parameters: ids, mapper: Rows.task
+        ).readable()
+        let versions = try tx.getAll(
+            sql: "SELECT \(Rows.ruleVersionColumns) FROM rule_versions WHERE deleted_at IS NULL AND task_id IN (\(visible))",
+            parameters: ids, mapper: Rows.versionRow
+        )
+        let actions = try tx.getAll(
+            sql: """
+                SELECT \(Rows.actionColumns) FROM occurrence_actions
+                WHERE task_id IN (\(visible)) AND kind IN ('complete', 'skip') AND revoked_at IS NULL AND deleted_at IS NULL
+                """,
+            parameters: ids, mapper: Rows.action
+        ).readable()
+        return Rows.records(tasks: tasks, versions: versions, actions: actions)
     }
 }
 
