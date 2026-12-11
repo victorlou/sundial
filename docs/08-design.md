@@ -1,6 +1,6 @@
 # 08 — Design
 
-**Status:** Draft (2026-12-04). Today and the task editor are built (2026-12-06), and Tasks (history) too (2026-12-11). The choices that had real alternatives are in [ADR-015](02-decisions/ADR-015-visual-language.md). The palette (V-1) and the warning look (V-2) are still proposed and open to change. The logo, the brand palette, and type are in [09-brand](09-brand.md).
+**Status:** Draft (2026-12-04). Today and the task editor are built (2026-12-06), and Tasks (history) and Settings too (2026-12-11). The choices that had real alternatives are in [ADR-015](02-decisions/ADR-015-visual-language.md). The palette (V-1) and the warning look (V-2) are still proposed and open to change. The logo, the brand palette, and type are in [09-brand](09-brand.md).
 **Scope:** the P1 screens ([05](05-roadmap.md#p1--solo-mvp-l)): Today, the task editor, Tasks (history), and Settings. Later phases get constraints only ([§10](#10-later-phases-constraints-only)).
 
 Behaviour (what's due, warning levels, order, streaks) is defined in [03-domain-model](03-domain-model.md). This file sets the rules and the state language every screen follows. Layout, sizes, spacing, timings, and exact SF Symbols are decided while building, and the code is their one place.
@@ -62,7 +62,7 @@ The tick circle at the start of the row carries the state, and a trailing tag sa
 
 ## 4. Today
 
-The app has three tabs: **Today**, **Tasks**, and **Settings**, which arrives with P1 step 6. **+** on Today and Tasks opens the editor (§5).
+The app has three tabs: **Today**, **Tasks**, and **Settings**. **+** on Today and Tasks opens the editor (§5).
 
 - **Header:** the weekday as the large title, the date, and the sun's path under them.
 - **The sun's path:**
@@ -109,6 +109,9 @@ The Tasks tab is both the task list and History (FR-20, FR-21).
 ## 7. Settings
 
 A standard grouped list: slots (FR-02), the day boundary (FR-19, explained in one line), and the version and build for TestFlight reports.
+
+- **Slots:** tap a slot to rename it. Drag to reorder, or use Edit. Removing one asks first, then archives it: its tasks show under Anytime with their history ([03 §5.2](03-domain-model.md#52-which-lanes-exist-on-date-d), DM-19). Anytime can be renamed, but it stays last and can't be removed ([03 §2.5](03-domain-model.md#25-slot)). New slots go after the others, before Anytime.
+- **Day start:** a picker of whole hours. A day start set some other way, not on the hour, is kept and shown as its own choice.
 
 ## 8. Motion and haptics
 

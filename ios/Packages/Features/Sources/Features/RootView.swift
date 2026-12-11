@@ -1,13 +1,15 @@
 import SwiftUI
 
-/// The app's tabs (design §4): Today and Tasks. Settings joins them in P1 step 6.
+/// The app's tabs (design §4): Today, Tasks, and Settings.
 public struct RootView: View {
     private let today: TodayModel
     private let tasks: TasksModel
+    private let settings: SettingsModel
 
-    public init(today: TodayModel, tasks: TasksModel) {
+    public init(today: TodayModel, tasks: TasksModel, settings: SettingsModel) {
         self.today = today
         self.tasks = tasks
+        self.settings = settings
     }
 
     public var body: some View {
@@ -17,6 +19,9 @@ public struct RootView: View {
             }
             Tab(L("Tasks"), systemImage: "checklist") {
                 TasksView(model: tasks)
+            }
+            Tab(L("Settings"), systemImage: "gearshape") {
+                SettingsView(model: settings)
             }
         }
         .tint(Palette.accent)

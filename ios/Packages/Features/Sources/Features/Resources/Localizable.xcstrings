@@ -1,6 +1,12 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ (%@)": {
+      "comment": "Settings: the version, then the build in parentheses: 0.1.0 (7)."
+    },
+    "%@ is always last and can’t be removed.": {
+      "comment": "Settings: the footer under the slots, with the Anytime slot’s name."
+    },
     "%@ · %@": {
       "comment": "Two parts joined: a schedule and its slots, or a day and a slot."
     },
@@ -253,6 +259,12 @@
       }
     },
     "1 week": {},
+    "Add a name.": {
+      "comment": "Settings: shown when a slot’s name is blank."
+    },
+    "Add a slot": {
+      "comment": "Settings: the button that adds a slot after the others."
+    },
     "Add a task": {
       "comment": "The + button on Today, and the button in its empty state."
     },
@@ -260,6 +272,9 @@
       "comment": "Editor: under the title when it is blank."
     },
     "All done for today.": {},
+    "Anything done before then counts toward the day before.": {
+      "comment": "Settings: the one line that explains the day start."
+    },
     "Anytime": {},
     "Archive": {
       "comment": "Editor: hides a task and keeps its history."
@@ -290,6 +305,9 @@
     "Couldn’t archive the task. Try again.": {
       "comment": "Editor: archiving failed."
     },
+    "Couldn’t load Settings.": {
+      "comment": "Settings: shown when the slots or the profile can’t be read."
+    },
     "Couldn’t load Today.": {},
     "Couldn’t load this task.": {
       "comment": "A task’s detail: loading failed."
@@ -316,6 +334,9 @@
     },
     "Day of the month": {
       "comment": "Editor: a monthly task lands on a numbered day."
+    },
+    "Day starts at": {
+      "comment": "Settings: the picker for the time the day rolls over."
     },
     "Days": {
       "comment": "Editor: repeat unit."
@@ -511,6 +532,9 @@
     "It leaves Today. Its history is kept.": {
       "comment": "Editor: the archive confirmation."
     },
+    "Its tasks show under %@ until you move them. Their history is kept.": {
+      "comment": "Settings: the message of the confirmation before removing a slot, with the Anytime slot’s name."
+    },
     "Kind": {
       "comment": "Editor: the kind of task, which prefills the rest."
     },
@@ -525,6 +549,12 @@
     },
     "Months": {
       "comment": "Editor: repeat unit."
+    },
+    "Name": {
+      "comment": "Settings: the placeholder of a slot’s name field."
+    },
+    "New slot": {
+      "comment": "Settings: the title of the alert that names a new slot."
     },
     "New task": {
       "comment": "Editor title for a new task."
@@ -582,6 +612,18 @@
     "Recent": {
       "comment": "A task’s detail: the latest actions, newest first."
     },
+    "Remove": {
+      "comment": "Settings: removes a slot. Its tasks move to Anytime."
+    },
+    "Remove %@?": {
+      "comment": "Settings: the title of the confirmation before removing a slot, with its name."
+    },
+    "Rename slot": {
+      "comment": "Settings: the title of the alert that renames a slot."
+    },
+    "Renames the slot.": {
+      "comment": "VoiceOver hint on a slot in Settings."
+    },
     "Repeat": {
       "comment": "Editor: how often a task comes back."
     },
@@ -596,6 +638,9 @@
     },
     "Second": {
       "comment": "Editor: the second weekday of the month."
+    },
+    "Settings": {
+      "comment": "The Settings tab and its title."
     },
     "Shows this slot’s items": {},
     "Skip": {},
@@ -671,6 +716,9 @@
       "comment": "Recent: an action that was undone."
     },
     "Unsnooze": {},
+    "Version": {
+      "comment": "Settings: the app’s version and build."
+    },
     "Week of %@, %lld of %lld done": {
       "comment": "VoiceOver: an older week in the history grid: days done, of the days with a mark."
     },
